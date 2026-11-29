@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>The Kubernetes Operating System</strong><br />
-  Multi-cluster management · Real-time topology · 55 AI tools · Powerful CLI — all from one platform.
+  <strong>Know what breaks before it breaks.</strong><br />
+  Open-source Kubernetes blast radius, SPOF detection and risk ranking — plus multi-cluster management, real-time topology, 55 AI tools and a powerful CLI. Desktop app and Helm.
 </p>
 
 <p align="center">
@@ -15,6 +15,9 @@
 </p>
 
 <p align="center">
+  <a href="https://kubilitics.com">Website</a> •
+  <a href="https://kubilitics.com/docs/">Docs</a> •
+  <a href="https://kubilitics.com/features/blast-radius/">Blast radius</a> •
   <a href="#%EF%B8%8F-desktop-app-download">Desktop App</a> •
   <a href="#-app-screens">Screens</a> •
   <a href="#%EF%B8%8F-helm-deployment-in-cluster">Helm Deploy</a> •
@@ -32,8 +35,9 @@
 | Problem | Kubilitics Solution |
 |---------|-------------------|
 | kubectl is powerful but opaque | **Visual resource intelligence** — see every resource, relationship, and status at a glance |
-| Lens is deprecated / desktop-only | **Web + Desktop + In-Cluster** — deploy anywhere, access from any browser |
-| Headlamp lacks multi-cluster | **True multi-cluster** — switch between Docker Desktop, EKS, AKS, GKE in one click |
+| Most Kubernetes UIs show resources, not relationships | **Blast radius, SPOF detection and risk ranking** from a live dependency graph — see what breaks before it breaks |
+| Desktop-only or web-only tools | **Web + Desktop + In-Cluster** — deploy anywhere, access from any browser |
+| Switching clusters is slow | **Multi-cluster** — switch between Docker Desktop, EKS, AKS, GKE in one click |
 | CLI is disconnected | **Integrated CLI** — kcli (kubectl wrapper) with cluster context management and blast radius analysis |
 | Topology is afterthought | **Topology-first** — 5 view modes, semantic zoom, relationship inference, export to PNG, SVG, JSON, CSV |
 
@@ -565,5 +569,5 @@ Apache 2.0 — See [LICENSE](LICENSE) for details.
 
 <p align="center">
   <strong>Built with ❤️ by the Kubilitics team</strong><br />
-  <sub>The Kubernetes Operating System — making K8s human-friendly.</sub>
+  <sub>Know what breaks before it breaks. · <a href="https://kubilitics.com">kubilitics.com</a></sub>
 </p>
