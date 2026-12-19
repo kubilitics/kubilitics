@@ -133,9 +133,14 @@ if [ -d "kubilitics-frontend/dist" ]; then
   # `&` outside the subshell so $! captures the background job's PID in this scope.
   (cd kubilitics-frontend && npx serve dist -l 4173) &
   SERVE_PID=$!
-  sleep 3
-
-  HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/ 2>/dev/null || echo "000")
+  # `npx serve` can take 10+ s on a cold cache (it may fetch the package); a fixed
+  # sleep made this check flaky (HTTP 000). Wait for readiness, up to 60 s.
+  HTTP_STATUS="000"
+  for _ in $(seq 1 60); do
+    HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/ 2>/dev/null || echo "000")
+    [ "$HTTP_STATUS" = "200" ] && break
+    sleep 1
+  done
   if [ "$HTTP_STATUS" = "200" ]; then
     PAGE=$(curl -s http://localhost:4173/)
     if echo "$PAGE" | grep -q 'id="root"' && echo "$PAGE" | grep -q '<script'; then
