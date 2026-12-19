@@ -45,7 +45,11 @@ export function useDashboardResourceHealth() {
   const enabled = isConnected;
   const nodes = useK8sResourceList<KubernetesResource>('nodes', undefined, { ...QUERY_OPTS, enabled });
   // The overview already carries pod status counts; the full pod list is only a fallback.
-  const pods = useK8sResourceList<KubernetesResource>('pods', undefined, { ...QUERY_OPTS, enabled: enabled && !overview.data?.pod_status });
+  // The overview's pod_status is only trustworthy once the backend cache is ready: before
+  // that it is a placeholder of zeros, which used to blank the Pods tile ("0 / No data")
+  // for minutes on a 1,300-pod cluster while the Pods page showed every pod.
+  const overviewPodStatus = overview.data?.ready === false ? undefined : overview.data?.pod_status;
+  const pods = useK8sResourceList<KubernetesResource>('pods', undefined, { ...QUERY_OPTS, enabled: enabled && !overviewPodStatus });
   const deployments = useK8sResourceList<KubernetesResource>('deployments', undefined, { ...QUERY_OPTS, enabled });
   const services = useK8sResourceList<KubernetesResource>('services', undefined, { ...QUERY_OPTS, enabled });
   const daemonsets = useK8sResourceList<KubernetesResource>('daemonsets', undefined, { ...QUERY_OPTS, enabled });
@@ -80,7 +84,7 @@ export function useDashboardResourceHealth() {
     }
 
     // ── Pods — prefer backend overview, fall back to direct K8s ──
-    const ps = overview.data?.pod_status;
+    const ps = overviewPodStatus;
     if (ps) {
       result.pods = {
         total: ps.running + ps.pending + ps.failed + ps.succeeded,
@@ -174,7 +178,7 @@ export function useDashboardResourceHealth() {
 
     return result;
   }, [
-    overview.data, nodes.data, pods.data, deployments.data, services.data,
+    overview.data, overviewPodStatus, nodes.data, pods.data, deployments.data, services.data,
     daemonsets.data, namespaces.data,
   ]);
 

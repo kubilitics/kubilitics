@@ -33,6 +33,12 @@ vi.mock('@/hooks/useDashboardResourceHealth', () => ({
   useDashboardResourceHealth: () => ({ health: {}, isLoading: false }),
 }));
 
+// Exact-total fallback: tests control what the live list says for kinds whose cached count is 0.
+let mockExactTotals: Record<string, number | undefined> = {};
+vi.mock('@/hooks/useExactKindTotals', () => ({
+  useExactKindTotals: () => mockExactTotals,
+}));
+
 // Mock useProjectStore — no active project
 vi.mock('@/stores/projectStore', () => ({
   useProjectStore: (selector: (s: Record<string, unknown>) => unknown) => selector({ activeProject: null }),
@@ -189,5 +195,21 @@ describe('MetricCardsGrid', () => {
 
     expect(screen.queryByText(/cluster unreachable/i)).not.toBeInTheDocument();
     expect(screen.getByText('Nodes')).toBeInTheDocument();
+  });
+});
+
+describe('MetricCardsGrid cache warm-up (cached count 0)', () => {
+  afterEach(() => { mockExactTotals = {}; cleanup(); });
+
+  it('shows the exact live total instead of 0 when the cached count is 0', () => {
+    mockReachability.mockReturnValue({ status: 'connected', lastCheckedAt: 'x', lastSuccessAt: 'x' });
+    const saved = { ...mockCounts };
+    mockCounts.pods = 0;
+    mockCounts.secrets = 0;
+    mockExactTotals = { pods: 1344, secrets: 212 };
+    render(<MemoryRouter><MetricCardsGrid /></MemoryRouter>);
+    expect(screen.getByText('1344')).toBeInTheDocument();
+    expect(screen.getByText('212')).toBeInTheDocument();
+    Object.assign(mockCounts, saved);
   });
 });

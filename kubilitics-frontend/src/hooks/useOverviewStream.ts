@@ -53,9 +53,12 @@ export function useOverviewStream(clusterId: string | undefined) {
           const overview = JSON.parse(event.data as string) as ClusterOverview;
           // Write into React Query cache — all useClusterOverview consumers
           // pick this up instantly without any refetch
-          queryClient.setQueryData(
+          // A frame without utilization (metrics momentarily unavailable) must not
+          // erase the last known value, or the capacity card flips back to
+          // "install metrics-server" while metrics-server is running.
+          queryClient.setQueryData<ClusterOverview | undefined>(
             ['backend', 'clusterOverview', baseUrl, clusterId],
-            overview
+            (prev) => (overview.utilization || !prev?.utilization ? overview : { ...overview, utilization: prev.utilization })
           );
         } catch {
           // Ignore malformed frames (e.g. ping/pong text frames)

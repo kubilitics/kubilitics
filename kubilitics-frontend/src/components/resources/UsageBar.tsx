@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import { parseK8sQuantityToBytes, parseK8sCpuToMillicores } from '@/lib/k8sQuantity';
 import { useId, useState, useEffect, useRef, useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -9,35 +10,13 @@ export type UsageBarKind = 'cpu' | 'memory';
 
 /** Parse CPU string (e.g. "200m", "1") to millicores number. */
 export function parseCpu(value: string): number | null {
-  if (!value || value === '-') return null;
-  const s = value.trim();
-  if (s.endsWith('m')) {
-    const n = parseFloat(s.slice(0, -1));
-    return Number.isFinite(n) ? n : null;
-  }
-  const n = parseFloat(s);
-  return Number.isFinite(n) ? n * 1000 : null;
+  return parseK8sCpuToMillicores(value);
 }
 
 /** Parse memory string (e.g. "256Mi", "1Gi", "1048576") to Mi. */
 export function parseMemory(value: string): number | null {
-  if (!value || value === '-') return null;
-  const s = value.trim();
-  if (s.endsWith('Ki')) {
-    const n = parseFloat(s.slice(0, -2));
-    return Number.isFinite(n) ? n / 1024 : null;
-  }
-  if (s.endsWith('Mi')) {
-    const n = parseFloat(s.slice(0, -2));
-    return Number.isFinite(n) ? n : null;
-  }
-  if (s.endsWith('Gi')) {
-    const n = parseFloat(s.slice(0, -2));
-    return Number.isFinite(n) ? n * 1024 : null;
-  }
-  // Raw number is bytes in metrics-server, convert to Mi
-  const n = parseFloat(s);
-  return Number.isFinite(n) ? n / (1024 * 1024) : null;
+  const b = parseK8sQuantityToBytes(value);
+  return b == null ? null : b / (1024 * 1024);
 }
 
 /**

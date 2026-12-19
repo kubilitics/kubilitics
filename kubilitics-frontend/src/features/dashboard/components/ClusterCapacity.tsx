@@ -246,6 +246,11 @@ export const ClusterCapacity = () => {
     // pods hold no scheduler reservation.
     const req = sumActivePodRequests(pods);
     const rCpu = req.cpuMillis, rMem = req.memBytes, aPods = req.activePods;
+    // Every pod in the cluster, whatever its phase (Running, Succeeded, Failed, Pending):
+    // "pods" means all of them everywhere in the app. `aPods` (non-completed) is only the
+    // scheduler-slot figure, labelled as such below.
+    const allPods = pods.length;
+    const runningPods = pods.filter((p) => (p.status?.phase ?? '') === 'Running').length;
 
     // Never present a confident percentage built from a partial total.
     const cpuUnknown = totals.nodesMissingCpu > 0;
@@ -276,7 +281,7 @@ export const ClusterCapacity = () => {
 
     return {
       nodeCount: nodes.length,
-      usedPods: aPods, totalPods: tPods, podPct: pct(aPods, tPods),
+      allPods, runningPods, usedPods: aPods, totalPods: tPods, podPct: pct(aPods, tPods),
       totalCpu: tCpu, reservedCpu: rCpu, usedCpu: usedCpuMillis,
       reservedCpuPct: pct(rCpu, tCpu), usedCpuPct,
       totalMem: tMem, capacityMem: totals.memCapacityBytes, reservedMem: rMem, usedMem: usedMemBytes,
@@ -330,7 +335,7 @@ export const ClusterCapacity = () => {
           </div>
         </div>
         <p className="text-xs text-muted-foreground mt-0.5">
-          {cap.nodeCount} node{cap.nodeCount !== 1 ? "s" : ""} · {cap.usedPods} active pod{cap.usedPods !== 1 ? "s" : ""}
+          {cap.nodeCount} node{cap.nodeCount !== 1 ? "s" : ""} · {cap.allPods} pod{cap.allPods !== 1 ? "s" : ""} ({cap.runningPods} running)
         </p>
       </CardHeader>
 
@@ -376,7 +381,7 @@ export const ClusterCapacity = () => {
                 tooltipText={
                   <div className="space-y-1">
                     <p className="font-semibold">Pod Capacity</p>
-                    <p><strong>{cap.usedPods}</strong> active of <strong>{cap.totalPods}</strong> slots across {cap.nodeCount} node{cap.nodeCount !== 1 ? "s" : ""}.</p>
+                    <p><strong>{cap.usedPods}</strong> non-completed pods occupy <strong>{cap.totalPods}</strong> slots across {cap.nodeCount} node{cap.nodeCount !== 1 ? "s" : ""}.</p>
                     <p className="text-muted-foreground">~110 slots per node. System pods included.</p>
                   </div>
                 }
@@ -502,7 +507,7 @@ export const ClusterCapacity = () => {
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
                     <span className="text-muted-foreground flex items-center gap-1.5">
-                      <Hexagon className="w-3 h-3" /> Pod slots
+                      <Hexagon className="w-3 h-3" /> Pod slots (non-completed pods)
                     </span>
                     <span className="font-semibold tabular-nums">
                       {cap.usedPods} / {cap.totalPods}

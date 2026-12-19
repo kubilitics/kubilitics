@@ -103,3 +103,32 @@ func TestOverview_TransientMetricsFailureKeepsLastGoodValue(t *testing.T) {
 		t.Fatal("a transient metrics failure must not flip the card back to 'install metrics-server'")
 	}
 }
+
+// The live stream sends hot-cache snapshots (no utilization). withUtilization
+// is what the stream applies to each frame; it must attach utilization without
+// mutating the shared snapshot.
+func TestWithUtilization_StreamFramesKeepUtilizationAndDoNotMutateSnapshot(t *testing.T) {
+	id := "33333333-3333-4333-8333-333333333333"
+	utilCache = map[string]utilEntry{}
+	ms := &fakeMetricsSvc{}
+	h := &Handler{
+		clusterService: &cachedOverviewService{mockClusterServiceWithClient{client: k8s.NewClientForTest(fake.NewSimpleClientset())}},
+		metricsService: ms,
+	}
+	snapshot := &models.ClusterOverview{Counts: models.OverviewCounts{Pods: 1344}}
+	for i := 0; i < 3; i++ {
+		got := h.withUtilization(context.Background(), id, snapshot)
+		if got.Utilization == nil || got.Utilization.MemoryPercent != 30 {
+			t.Fatalf("frame %d: want utilization attached, got %+v", i, got.Utilization)
+		}
+		if got.Counts.Pods != 1344 {
+			t.Fatalf("counts must pass through")
+		}
+	}
+	if snapshot.Utilization != nil {
+		t.Fatal("the shared snapshot must not be mutated")
+	}
+	if ms.calls.Load() != 1 {
+		t.Fatalf("stream frames must reuse the cache; metrics called %d times", ms.calls.Load())
+	}
+}

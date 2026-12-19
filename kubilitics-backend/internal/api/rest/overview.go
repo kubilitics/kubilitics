@@ -36,13 +36,7 @@ func (h *Handler) GetClusterOverview(w http.ResponseWriter, r *http.Request) {
 		// fast path used to return no utilization at all and the dashboard's
 		// capacity card said "install metrics-server" on clusters where it was
 		// running. Attach it from a short-TTL, single-flight metrics lookup.
-		if overview != nil && overview.Utilization == nil {
-			if u := h.cachedUtilization(r.Context(), clusterID); u != nil {
-				withUtil := *overview
-				withUtil.Utilization = u
-				overview = &withUtil
-			}
-		}
+		overview = h.withUtilization(r.Context(), clusterID, overview)
 		respondJSON(w, http.StatusOK, overview)
 		return
 	}
@@ -341,4 +335,23 @@ func (h *Handler) cachedUtilization(ctx context.Context, clusterID string) *mode
 	})
 	u, _ := v.(*models.OverviewUtilization)
 	return u
+}
+
+// withUtilization returns ov with Utilization attached from the short-TTL
+// metrics cache when the (utilization-less) hot-cache snapshot lacks it. It
+// never mutates ov: the snapshot is shared. Used by BOTH the REST overview and
+// the live overview stream — the stream previously pushed utilization-less
+// snapshots that overwrote the REST result in the client cache, so the
+// dashboard flipped back to "install metrics-server" a moment after loading.
+func (h *Handler) withUtilization(ctx context.Context, clusterID string, ov *models.ClusterOverview) *models.ClusterOverview {
+	if ov == nil || ov.Utilization != nil {
+		return ov
+	}
+	u := h.cachedUtilization(ctx, clusterID)
+	if u == nil {
+		return ov
+	}
+	cp := *ov
+	cp.Utilization = u
+	return &cp
 }

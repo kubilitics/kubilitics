@@ -8,6 +8,7 @@
  *
  * Grouped into Infrastructure / Networking / Configuration categories.
  */
+import { useExactKindTotals } from '@/hooks/useExactKindTotals';
 import React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, AlertCircle, Server } from "lucide-react";
@@ -126,9 +127,19 @@ function StatusLegend({ segments }: { segments: HealthSegment[] }) {
 
 /* ─── Main Component ──────────────────────────────────────────────────────── */
 
+const ALL_COUNT_KEYS = CATEGORIES.flatMap((c) => c.tiles.map((t) => t.countKey as string));
+
 export const MetricCardsGrid = () => {
   const { counts } = useResourceCounts();
   const { health, isError } = useDashboardResourceHealth();
+  // Tiles whose cached count is 0 are re-checked against the live list total so a
+  // warming-up cache never shows "0 / No data" for a kind that has objects.
+  const zeroNeeded: Record<string, boolean> = {};
+  for (const t of CATEGORIES.flatMap((c) => c.tiles)) {
+    const cached = health[t.healthKey]?.total ?? (counts[t.countKey as keyof typeof counts] ?? 0);
+    zeroNeeded[t.countKey as string] = !cached;
+  }
+  const exactTotals = useExactKindTotals(ALL_COUNT_KEYS, zeroNeeded);
   const activeProject = useProjectStore((s) => s.activeProject);
   const isProjectScope = !!activeProject;
   const clusterId = useActiveClusterId();
@@ -184,8 +195,10 @@ export const MetricCardsGrid = () => {
               const rh = health[tile.healthKey];
               const segments = rh?.segments ?? [];
               // Prefer health total (fetches with limit:500) over count hook (limit:100, may undercount)
-              const count = rh?.total ?? countFromHook;
-              const total = rh?.total ?? count;
+              const cachedCount = rh?.total ?? countFromHook;
+              const exact = exactTotals[tile.countKey as string];
+              const count = cachedCount || exact || 0;
+              const total = rh?.total || count;
               const scopeTag = isProjectScope
                 ? CLUSTER_WIDE.has(tile.title) ? "Cluster" : "Project"
                 : null;
