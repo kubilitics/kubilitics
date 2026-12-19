@@ -1,3 +1,4 @@
+import { formatMemoryQuantity, formatCpuQuantity, parseK8sQuantityToBytes, parseK8sCpuToMillicores } from '@/lib/formatQuantity';
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useQueries } from '@tanstack/react-query';
@@ -129,18 +130,18 @@ function OverviewTab({ resource: n, age, isCordoned, handleCordon, runningPods, 
             <div>
               <div className="flex justify-between text-sm mb-2">
                 <span>CPU</span>
-                <span className="font-mono">{cpuUsagePercent != null ? `${cpuUsagePercent}% used of ${capacity.cpu || '-'}` : (capacity.cpu || allocatable.cpu || '–')}</span>
+                <span className="font-mono">{cpuUsagePercent != null ? `${cpuUsagePercent}% used of ${formatCpuQuantity(allocatable.cpu || capacity.cpu)}` : formatCpuQuantity(allocatable.cpu || capacity.cpu)}</span>
               </div>
               <Progress value={cpuUsagePercent ?? 0} className="h-2" />
-              <p className="text-xs text-muted-foreground mt-1">{allocatable.cpu || '-'} allocatable</p>
+              <p className="text-xs text-muted-foreground mt-1">{formatCpuQuantity(allocatable.cpu)} allocatable{capacity.cpu && capacity.cpu !== allocatable.cpu ? ` · ${formatCpuQuantity(capacity.cpu)} capacity` : ''}</p>
             </div>
             <div>
               <div className="flex justify-between text-sm mb-2">
                 <span>Memory</span>
-                <span className="font-mono">{memoryUsagePercent != null ? `${memoryUsagePercent}% used of ${capacity.memory || '-'}` : (capacity.memory || allocatable.memory || '–')}</span>
+                <span className="font-mono">{memoryUsagePercent != null ? `${memoryUsagePercent}% used of ${formatMemoryQuantity(allocatable.memory || capacity.memory)}` : formatMemoryQuantity(allocatable.memory || capacity.memory)}</span>
               </div>
               <Progress value={memoryUsagePercent ?? 0} className="h-2" />
-              <p className="text-xs text-muted-foreground mt-1">{allocatable.memory || '-'} allocatable</p>
+              <p className="text-xs text-muted-foreground mt-1">{formatMemoryQuantity(allocatable.memory)} allocatable{capacity.memory && capacity.memory !== allocatable.memory ? ` · ${formatMemoryQuantity(capacity.memory)} node capacity` : ''}</p>
             </div>
             <div>
               <div className="flex justify-between text-sm mb-2">
@@ -477,33 +478,15 @@ export default function NodeDetail() {
   }, [isConnected, backendBaseUrl, clusterId, name, triggerFastPolling]);
 
   // Metric calculations
+  // Canonical Kubernetes quantity parsing (handles Ki/Mi/Gi, decimal SI, exponent and the
+  // milli-byte form OpenShift reports, e.g. 125243932016640m). The old hand-rolled parsers
+  // read that as 1.25e14 MiB, so Memory showed "0% used" with raw strings beside it.
   function parseCpuToMilli(s: string): number | null {
-    if (!s || s === '-') return null;
-    const t = String(s).trim();
-    if (t.endsWith('m')) {
-      const n = parseFloat(t.slice(0, -1));
-      return Number.isFinite(n) ? n : null;
-    }
-    const n = parseFloat(t);
-    return Number.isFinite(n) ? n * 1000 : null;
+    return parseK8sCpuToMillicores(s);
   }
   function parseMemoryToMi(s: string): number | null {
-    if (!s || s === '-') return null;
-    const t = String(s).trim();
-    if (t.endsWith('Ki')) {
-      const n = parseFloat(t.slice(0, -2));
-      return Number.isFinite(n) ? n / 1024 : null;
-    }
-    if (t.endsWith('Mi')) {
-      const n = parseFloat(t.slice(0, -2));
-      return Number.isFinite(n) ? n : null;
-    }
-    if (t.endsWith('Gi')) {
-      const n = parseFloat(t.slice(0, -2));
-      return Number.isFinite(n) ? n * 1024 : null;
-    }
-    const n = parseFloat(t);
-    return Number.isFinite(n) ? n : null;
+    const b = parseK8sQuantityToBytes(s);
+    return b == null ? null : b / 1024 ** 2;
   }
 
   const customTabs: CustomTab[] = [

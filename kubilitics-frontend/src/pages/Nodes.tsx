@@ -1,3 +1,4 @@
+import { parseK8sQuantityToBytes, parseK8sCpuToMillicores } from '@/lib/k8sQuantity';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout/PageLayout';
@@ -139,54 +140,19 @@ function parseCpuCapacityToMilli(s: string): number | null {
 
 /** Parse memory capacity string to Mi (e.g. "32Gi" -> 32768, "16384Ki" -> 16). */
 function parseMemoryCapacityToMi(s: string): number | null {
- if (!s || s === '-') return null;
- const t = s.trim();
- if (t.endsWith('Ki')) {
- const n = parseFloat(t.slice(0, -2));
- return Number.isFinite(n) ? n / 1024 : null;
- }
- if (t.endsWith('Mi')) {
- const n = parseFloat(t.slice(0, -2));
- return Number.isFinite(n) ? n : null;
- }
- if (t.endsWith('Gi')) {
- const n = parseFloat(t.slice(0, -2));
- return Number.isFinite(n) ? n * 1024 : null;
- }
- const n = parseFloat(t);
- return Number.isFinite(n) ? n : null;
+  const b = parseK8sQuantityToBytes(s);
+  return b == null ? null : b / 1024 ** 2;
 }
 
 /** Parse usage CPU string to millicores (e.g. "250.00m" -> 250). */
 function parseCpuUsageToMilli(s: string): number | null {
- if (!s || s === '-') return null;
- const t = s.trim();
- if (t.endsWith('m')) {
- const n = parseFloat(t.slice(0, -1));
- return Number.isFinite(n) ? n : null;
- }
- const n = parseFloat(t);
- return Number.isFinite(n) ? n * 1000 : null;
+  return parseK8sCpuToMillicores(s);
 }
 
 /** Parse usage memory string to Mi (e.g. "1024.50Mi" -> 1024.5). */
 function parseMemoryUsageToMi(s: string): number | null {
- if (!s || s === '-') return null;
- const t = s.trim();
- if (t.endsWith('Ki')) {
- const n = parseFloat(t.slice(0, -2));
- return Number.isFinite(n) ? n / 1024 : null;
- }
- if (t.endsWith('Mi')) {
- const n = parseFloat(t.slice(0, -2));
- return Number.isFinite(n) ? n : null;
- }
- if (t.endsWith('Gi')) {
- const n = parseFloat(t.slice(0, -2));
- return Number.isFinite(n) ? n * 1024 : null;
- }
- const n = parseFloat(t);
- return Number.isFinite(n) ? n : null;
+  const b = parseK8sQuantityToBytes(s);
+  return b == null ? null : b / 1024 ** 2;
 }
 
 function transformNodeResource(resource: NodeResource): Node {

@@ -93,7 +93,7 @@ func (h *Handler) GetClusterOverviewStream(w http.ResponseWriter, r *http.Reques
 				return
 			}
 			_ = conn.SetWriteDeadline(time.Now().Add(10 * time.Second))
-			if err := conn.WriteJSON(overview); err != nil {
+			if err := conn.WriteJSON(h.withUtilization(ctx, clusterID, overview)); err != nil {
 				log.Printf("overview stream: write failed: %v", err)
 				return
 			}
