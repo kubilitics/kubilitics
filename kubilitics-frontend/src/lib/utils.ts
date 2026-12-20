@@ -1,15 +1,14 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { parseK8sQuantityToBytes } from "@/lib/k8sQuantity";
+import { parseK8sQuantityToBytes, parseK8sCpuToMillicores } from "@/lib/k8sQuantity";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// Canonical parser (handles n/u/m suffixes, plain cores and exponent forms); 0 only for absent/invalid input.
 export function parseCpu(cpu: string): number {
-  if (!cpu) return 0;
-  if (cpu.endsWith('m')) return parseInt(cpu, 10);
-  return parseFloat(cpu) * 1000;
+  return parseK8sCpuToMillicores(cpu) ?? 0;
 }
 
 // METRICS-2 (docs/PRODUCTION-RELIABILITY-AUDIT.md): previously had no guard

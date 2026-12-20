@@ -128,14 +128,7 @@ const nodeStatusVariant: Record<string, StatusPillVariant> = {
 
 /** Parse CPU capacity string to millicores (e.g. "8" -> 8000, "8000m" -> 8000). */
 function parseCpuCapacityToMilli(s: string): number | null {
- if (!s || s === '-') return null;
- const t = s.trim();
- if (t.endsWith('m')) {
- const n = parseFloat(t.slice(0, -1));
- return Number.isFinite(n) ? n : null;
- }
- const n = parseFloat(t);
- return Number.isFinite(n) ? n * 1000 : null;
+  return parseK8sCpuToMillicores(s);
 }
 
 /** Parse memory capacity string to Mi (e.g. "32Gi" -> 32768, "16384Ki" -> 16). */

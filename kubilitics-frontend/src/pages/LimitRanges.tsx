@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useState, useMemo, useEffect } from 'react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Scale, Search, RefreshCw, MoreHorizontal,
@@ -100,10 +101,10 @@ function transformLimitRange(r: LimitRangeResource): LimitRangeRow {
  const container = getContainerLimit(limits);
  const pod = getPodLimit(limits);
  const types = limits.map((l) => l.type);
- const defaultCpu = container?.default?.cpu ?? container?.defaultRequest?.cpu ?? '–';
- const defaultMemory = container?.default?.memory ?? container?.defaultRequest?.memory ?? '–';
- const maxCpu = container?.max?.cpu ?? pod?.max?.cpu ?? '–';
- const maxMemory = container?.max?.memory ?? pod?.max?.memory ?? '–';
+ const defaultCpu = formatCpuDisplay(container?.default?.cpu ?? container?.defaultRequest?.cpu, '–');
+ const defaultMemory = formatMemoryDisplay(container?.default?.memory ?? container?.defaultRequest?.memory, '–');
+ const maxCpu = formatCpuDisplay(container?.max?.cpu ?? pod?.max?.cpu, '–');
+ const maxMemory = formatMemoryDisplay(container?.max?.memory ?? pod?.max?.memory, '–');
  return {
  name: r.metadata?.name,
  namespace: r.metadata?.namespace || 'default',

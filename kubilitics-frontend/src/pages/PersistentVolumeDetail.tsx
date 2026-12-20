@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useNavigate } from 'react-router-dom';
 import { HardDrive, Database, Server, Info } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -29,7 +30,7 @@ interface K8sPV extends KubernetesResource {
 
 function OverviewTab({ resource: pv, age }: ResourceContext<K8sPV>) {
   const navigate = useNavigate();
-  const capacity = pv?.spec?.capacity?.storage ?? '—';
+  const capacity = formatMemoryDisplay(pv?.spec?.capacity?.storage, '—');
   const accessModes = pv?.spec?.accessModes ?? [];
   const reclaimPolicy = pv?.spec?.persistentVolumeReclaimPolicy ?? '—';
   const storageClass = pv?.spec?.storageClassName ?? '—';
@@ -94,7 +95,7 @@ export default function PersistentVolumeDetail() {
       deriveStatus={(pv) => (pv?.status?.phase ?? 'Unknown') as ResourceStatus}
       buildStatusCards={(ctx) => {
         const pv = ctx.resource;
-        const capacity = pv?.spec?.capacity?.storage ?? '—';
+        const capacity = formatMemoryDisplay(pv?.spec?.capacity?.storage, '—');
         const accessModes = pv?.spec?.accessModes ?? [];
         const reclaimPolicy = pv?.spec?.persistentVolumeReclaimPolicy ?? '—';
         const claimRef = pv?.spec?.claimRef;

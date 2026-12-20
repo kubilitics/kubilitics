@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useState, useMemo, useEffect } from 'react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import {
@@ -79,8 +80,8 @@ const RC_COLUMNS_FOR_VISIBILITY = [
 ];
 
 function transformRuntimeClass(resource: RuntimeClassResource): RuntimeClass {
- const overheadCpu = resource.overhead?.podFixed?.cpu ?? '-';
- const overheadMemory = resource.overhead?.podFixed?.memory ?? '-';
+ const overheadCpu = formatCpuDisplay(resource.overhead?.podFixed?.cpu);
+ const overheadMemory = formatMemoryDisplay(resource.overhead?.podFixed?.memory);
  const nodeSelector = resource.scheduling?.nodeSelector ?? {};
  const schedulingCount = Object.keys(nodeSelector).length;
  const hasOverhead = overheadCpu !== '-' || overheadMemory !== '-';

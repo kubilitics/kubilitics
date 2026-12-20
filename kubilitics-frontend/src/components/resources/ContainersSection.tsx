@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { motion } from 'framer-motion';
 import {
   Container,
@@ -329,10 +330,10 @@ export function ContainersSection({ containers, className, resourceName, namespa
                       {/* Only show resource request/limit rows that have actual values */}
                       {(container.resources?.requests?.cpu || container.resources?.limits?.cpu || container.resources?.requests?.memory || container.resources?.limits?.memory) && (
                         <div className="pt-2 border-t border-border/40 space-y-2">
-                          {container.resources?.requests?.cpu && <DetailRow label="CPU Request" value={container.resources.requests.cpu} tooltip={TOOLTIP_CPU_M} />}
-                          {container.resources?.limits?.cpu && <DetailRow label="CPU Limit" value={container.resources.limits.cpu} tooltip={TOOLTIP_CPU_M} />}
-                          {container.resources?.requests?.memory && <DetailRow label="Memory Request" value={container.resources.requests.memory} tooltip={TOOLTIP_MEMORY_MIB} />}
-                          {container.resources?.limits?.memory && <DetailRow label="Memory Limit" value={container.resources.limits.memory} tooltip={TOOLTIP_MEMORY_MIB} />}
+                          {container.resources?.requests?.cpu && <DetailRow label="CPU Request" value={formatCpuDisplay(container.resources.requests.cpu)} tooltip={TOOLTIP_CPU_M} />}
+                          {container.resources?.limits?.cpu && <DetailRow label="CPU Limit" value={formatCpuDisplay(container.resources.limits.cpu)} tooltip={TOOLTIP_CPU_M} />}
+                          {container.resources?.requests?.memory && <DetailRow label="Memory Request" value={formatMemoryDisplay(container.resources.requests.memory)} tooltip={TOOLTIP_MEMORY_MIB} />}
+                          {container.resources?.limits?.memory && <DetailRow label="Memory Limit" value={formatMemoryDisplay(container.resources.limits.memory)} tooltip={TOOLTIP_MEMORY_MIB} />}
                         </div>
                       )}
                     </div>

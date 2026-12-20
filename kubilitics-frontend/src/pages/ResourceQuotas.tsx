@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useState, useMemo, useEffect } from 'react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Gauge, Search, RefreshCw, MoreHorizontal,
@@ -110,9 +111,14 @@ function usageBarIndicatorClass(pct: number | null): string {
 }
 
 function formatUsedHard(used: Record<string, string>, hard: Record<string, string>, key: string): string {
- const u = (used || {})[key] ?? '–';
- const h = (hard || {})[key] ?? '–';
- return `${u}/${h}`;
+ // cpu / memory / storage keys are quantities: show them through the shared formatter so a quota reads the
+ // same as every other page; object counts (pods, services, ...) stay as plain numbers.
+ const fmt = key.endsWith('cpu')
+ ? (v: string | undefined) => formatCpuDisplay(v, '–')
+ : /memory|storage/.test(key)
+ ? (v: string | undefined) => formatMemoryDisplay(v, '–')
+ : (v: string | undefined) => v ?? '–';
+ return `${fmt((used || {})[key])}/${fmt((hard || {})[key])}`;
 }
 
 function transformResourceQuota(r: ResourceQuotaResource): ResourceQuotaRow {

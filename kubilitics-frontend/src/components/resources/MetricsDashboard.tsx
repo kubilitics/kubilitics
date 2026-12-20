@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -1252,10 +1253,10 @@ export function MetricsDashboard({ resourceType, resourceName, namespace, podRes
                     {podResource.spec.containers.map((c) => (
                       <tr key={c.name} className="border-b border-border/30 last:border-0">
                         <td className="p-3 font-medium">{c.name}</td>
-                        <td className="p-3 text-right tabular-nums">{c.resources?.requests?.cpu ?? '—'}</td>
-                        <td className="p-3 text-right tabular-nums">{c.resources?.limits?.cpu ?? '—'}</td>
-                        <td className="p-3 text-right tabular-nums">{c.resources?.requests?.memory ?? '—'}</td>
-                        <td className="p-3 text-right tabular-nums">{c.resources?.limits?.memory ?? '—'}</td>
+                        <td className="p-3 text-right tabular-nums">{formatCpuDisplay(c.resources?.requests?.cpu, '—')}</td>
+                        <td className="p-3 text-right tabular-nums">{formatCpuDisplay(c.resources?.limits?.cpu, '—')}</td>
+                        <td className="p-3 text-right tabular-nums">{formatMemoryDisplay(c.resources?.requests?.memory, '—')}</td>
+                        <td className="p-3 text-right tabular-nums">{formatMemoryDisplay(c.resources?.limits?.memory, '—')}</td>
                       </tr>
                     ))}
                   </tbody>

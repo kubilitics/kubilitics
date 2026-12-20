@@ -1,3 +1,4 @@
+import { parseK8sQuantityToBytes } from '@/lib/k8sQuantity';
 /**
  * parseQuantityToNum converts a Kubernetes quantity string (e.g. "500m", "1Gi", "128Mi")
  * to a pure number for comparison and calculation.
@@ -10,45 +11,9 @@
 export function parseQuantityToNum(q: string | number | undefined | null): number | null {
     if (q === undefined || q === null || q === '') return null;
     if (typeof q === 'number') return q;
-
-    const s = String(q).trim();
-    if (s === '0') return 0;
-
-    // Regular expression to match number and unit
-    // Matches: "100", "500m", "1.5Gi", "1024Ki"
-    const match = s.match(/^([0-9.]+)([a-zA-Z]*)$/);
-    if (!match) return null;
-
-    const value = parseFloat(match[1]);
-    const unit = match[2];
-
-    if (isNaN(value)) return null;
-    if (!unit) return value;
-
-    const multipliers: Record<string, number> = {
-        'n': 1e-9,
-        'u': 1e-6,
-        'm': 1e-3,
-        'k': 1e3,
-        'M': 1e6,
-        'G': 1e9,
-        'T': 1e12,
-        'P': 1e15,
-        'E': 1e18,
-        'Ki': 1024,
-        'Mi': 1024 ** 2,
-        'Gi': 1024 ** 3,
-        'Ti': 1024 ** 4,
-        'Pi': 1024 ** 5,
-        'Ei': 1024 ** 6,
-    };
-
-    const multiplier = multipliers[unit];
-    if (multiplier !== undefined) {
-        return value * multiplier;
-    }
-
-    return value;
+    // Canonical Kubernetes quantity grammar (binary/decimal suffixes, n/u/m, exponents).
+    // The previous local regex silently returned the bare number for an unknown suffix.
+    return parseK8sQuantityToBytes(q);
 }
 
 /**
