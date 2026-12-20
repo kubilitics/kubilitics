@@ -21,6 +21,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/kubilitics/kubilitics-backend/internal/repository"
 )
@@ -124,8 +125,13 @@ func TestAuditLog_PassesThroughFlusher(t *testing.T) {
 
 	var mu sync.Mutex
 	var isFlusher, flushed bool
+	// Flush() is what sends the response headers, so the client can return from Do()
+	// before the handler has recorded that it flushed. Wait for the handler to finish
+	// before asserting (the previous version raced and failed intermittently on CI).
+	handlerDone := make(chan struct{})
 
 	mutatingStream := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer close(handlerDone)
 		w.Header().Set("Content-Type", "application/json")
 		f, ok := w.(http.Flusher)
 		mu.Lock()
@@ -148,6 +154,12 @@ func TestAuditLog_PassesThroughFlusher(t *testing.T) {
 		t.Fatalf("POST: %v", err)
 	}
 	defer resp.Body.Close()
+
+	select {
+	case <-handlerDone:
+	case <-time.After(5 * time.Second):
+		t.Fatal("handler did not finish")
+	}
 
 	mu.Lock()
 	defer mu.Unlock()
