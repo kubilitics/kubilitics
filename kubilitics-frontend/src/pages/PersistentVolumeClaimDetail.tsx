@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Database, HardDrive, Server, Info, FolderOpen, AlertCircle, Loader2 } from 'lucide-react';
@@ -94,7 +95,7 @@ function findPVCMount(pods: K8sPod[], pvcName: string, pvcNamespace: string): Mo
 
 function OverviewTab({ resource: pvc, age }: ResourceContext<K8sPVC>) {
   const navigate = useNavigate();
-  const capacity = pvc?.status?.capacity?.storage ?? pvc?.spec?.resources?.requests?.storage ?? '—';
+  const capacity = formatMemoryDisplay(pvc?.status?.capacity?.storage ?? pvc?.spec?.resources?.requests?.storage, '—');
   const accessModes = pvc?.spec?.accessModes ?? [];
   const storageClass = pvc?.spec?.storageClassName ?? '—';
   const volumeMode = pvc?.spec?.volumeMode ?? 'Filesystem';
@@ -248,7 +249,7 @@ export default function PersistentVolumeClaimDetail() {
       buildStatusCards={(ctx) => {
         const pvc = ctx.resource;
         const requestedCapacity = pvc?.spec?.resources?.requests?.storage ?? '—';
-        const usedCapacity = pvc?.status?.capacity?.storage ?? '—';
+        const usedCapacity = formatMemoryDisplay(pvc?.status?.capacity?.storage, '—');
         const volumeName = pvc?.spec?.volumeName ?? '—';
 
         return [

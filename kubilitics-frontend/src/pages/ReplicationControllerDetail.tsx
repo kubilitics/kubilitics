@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useState } from 'react';
 import { Layers, Clock, Server, Scale, AlertTriangle, Package, Target } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -125,10 +126,10 @@ function OverviewTab({ resource: rc }: ResourceContext<RCResource>) {
 
                   {container.resources && (
                     <div className="grid grid-cols-2 gap-x-8 gap-y-3">
-                      <DetailRow label="CPU Request" value={<span className="font-mono">{container.resources.requests?.cpu || '-'}</span>} />
-                      <DetailRow label="Memory Request" value={<span className="font-mono">{container.resources.requests?.memory || '-'}</span>} />
-                      <DetailRow label="CPU Limit" value={<span className="font-mono">{container.resources.limits?.cpu || '-'}</span>} />
-                      <DetailRow label="Memory Limit" value={<span className="font-mono">{container.resources.limits?.memory || '-'}</span>} />
+                      <DetailRow label="CPU Request" value={<span className="font-mono">{formatCpuDisplay(container.resources.requests?.cpu)}</span>} />
+                      <DetailRow label="Memory Request" value={<span className="font-mono">{formatMemoryDisplay(container.resources.requests?.memory)}</span>} />
+                      <DetailRow label="CPU Limit" value={<span className="font-mono">{formatCpuDisplay(container.resources.limits?.cpu)}</span>} />
+                      <DetailRow label="Memory Limit" value={<span className="font-mono">{formatMemoryDisplay(container.resources.limits?.memory)}</span>} />
                     </div>
                   )}
                 </div>

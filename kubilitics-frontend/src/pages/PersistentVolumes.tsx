@@ -1,3 +1,4 @@
+import { formatMemoryDisplay, formatCpuDisplay } from '@/lib/formatQuantity';
 import { useState, useMemo, useEffect } from 'react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import {
@@ -129,7 +130,7 @@ function mapPV(pv: K8sPersistentVolume): PersistentVolume {
  const provisioner = pv.spec?.csi?.driver ?? pv.spec?.flexVolume?.driver ?? '—';
  return {
  name: pv.metadata?.name ?? '',
- capacity: pv.spec?.capacity?.storage || '—',
+ capacity: formatMemoryDisplay(pv.spec?.capacity?.storage, '—'),
  accessModes: (pv.spec?.accessModes || []).map(formatAccessMode),
  reclaimPolicy: pv.spec?.persistentVolumeReclaimPolicy || '—',
  status: pv.status?.phase || 'Unknown',
