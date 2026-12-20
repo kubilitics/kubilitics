@@ -5,154 +5,26 @@ All notable changes to Kubilitics will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.3.1] - 2026-12-19
+## [1.3.2] - 2026-12-20
 
 
 ### Fixed
 
-- Metrics hint, pod counts, node memory formatting by @vellankikoti ([ca4a27c](https://github.com/vellankikoti/kubilitics/commit/ca4a27c236619fa55a6b840f5a37d79f17547c17))
+- One formatter and one parser for every memory/CPU/storage quantity by @vellankikoti ([df8ebae](https://github.com/vellankikoti/kubilitics/commit/df8ebae6c5e1253b6648b4da3dd5418c3e7e58fe))
+- Bump go-openapi/swag to 0.27.1 (Dependabot #114) by @vellankikoti ([a526926](https://github.com/vellankikoti/kubilitics/commit/a526926948c257284f1f5aa3d5ee224e0f7cb4b5))
 
 
 ### Misc
 
-- Regenerate for v1.3.0 by @vellankikoti ([0c23dbf](https://github.com/vellankikoti/kubilitics/commit/0c23dbf778adec75e7898710876d9bc258daa1a8))
-- Bump version to 1.3.1, add release report, make smoke check wait for the server by @vellankikoti ([3cb3cd2](https://github.com/vellankikoti/kubilitics/commit/3cb3cd2ec8001b0ba6e842d813d333f3dd4ccf8f))
-
-## [1.3.0] - 2026-12-11
-
-
-### Added
-
-- Experimental feature flags, truthful capacity/metrics, honest README by @vellankikoti ([a4e2d24](https://github.com/vellankikoti/kubilitics/commit/a4e2d243febb8f6a7f7a523171d216992e2f4cf5))
-
-
-### Fixed
-
-- Call feature-flag hooks before early returns in GenericResourceDetail by @vellankikoti ([c53eac7](https://github.com/vellankikoti/kubilitics/commit/c53eac753f230eb4fd9d37d9310e352b487ee700))
-
-
-### Misc
-
-- Regenerate for v1.2.9 by @vellankikoti ([b713714](https://github.com/vellankikoti/kubilitics/commit/b713714589de41096f1a2b4d271321af480a5636))
-- Bump version to 1.3.0 and add release report by @vellankikoti ([95b0f12](https://github.com/vellankikoti/kubilitics/commit/95b0f1237d18a772abd5afe6e200131818928226))
-
-## [1.2.9] - 2026-12-11
-
-
-### Fixed
-
-- Resolve 26 Dependabot and 33 code-scanning dependency alerts by @vellankikoti ([51887da](https://github.com/vellankikoti/kubilitics/commit/51887da9b8f7fce7ed0013974ce4e2cf9efa5a08))
-
-
-### Misc
-
-- Regenerate for v1.2.8 by @vellankikoti ([451a677](https://github.com/vellankikoti/kubilitics/commit/451a677f33bd64d96634398d2a48847be59d35da))
-- Bump version to 1.2.9 and add release report by @vellankikoti ([24833a2](https://github.com/vellankikoti/kubilitics/commit/24833a29a2b48d4f7aca06149ece46ca3ac4aa86))
-
-## [1.2.8] - 2026-12-11
-
-
-### Fixed
-
-- Stop cancelled requests marking healthy clusters unreachable; probe health independently by @vellankikoti ([1b1e2bd](https://github.com/vellankikoti/kubilitics/commit/1b1e2bd555dedae06dc71bdbdc0c786fe98eadc7))
-
-
-### Misc
-
-- Regenerate for v1.2.7 by @vellankikoti ([40f7afd](https://github.com/vellankikoti/kubilitics/commit/40f7afd6e030f8e647e8855fbf821e13d6362422))
-- Bump version to 1.2.8 and add release report by @vellankikoti ([481d908](https://github.com/vellankikoti/kubilitics/commit/481d908ba0da0cb830fb132638fae7f1a1c76df2))
-
-## [1.2.7] - 2026-12-11
-
-
-### Added
-
-- Server-side facets so cards and card filters are exact on lists >= 5000 rows by @vellankikoti ([f60014d](https://github.com/vellankikoti/kubilitics/commit/f60014d36258d37f9a56107e788fc7f4c366fbc9))
-
-
-### Documentation
-
-- Add stability gap audit and task list (gaps.md) by @vellankikoti ([f2eb210](https://github.com/vellankikoti/kubilitics/commit/f2eb210d8b215af784f9ac023c1ce3aa8a80999f))
-
-
-### Fixed
-
-- Harden WebSocket hub, topology pipeline, null contract and origin/rate-limit security by @vellankikoti ([6f94cd8](https://github.com/vellankikoti/kubilitics/commit/6f94cd89a7afebd3cb16de072ff66fd0324534f5))
-- Sidebar update loop, paginated live updates, topology refresh by @vellankikoti ([d6e1ad1](https://github.com/vellankikoti/kubilitics/commit/d6e1ad17da528a811ab62e807a0fba6f97137f21))
-- Truthful list cards, filters, counters and dashboard utilization by @vellankikoti ([6581bc4](https://github.com/vellankikoti/kubilitics/commit/6581bc42880e49111005165a34a40b7e5c25a949))
-- Remove per-row request fan-outs, make every card count what it filters by @vellankikoti ([6be7689](https://github.com/vellankikoti/kubilitics/commit/6be768978a06499d823cab516ae164cbdcd261f0))
-- Derive endpoint health from EndpointSlices, not deprecated core/v1 Endpoints by @vellankikoti ([6869c63](https://github.com/vellankikoti/kubilitics/commit/6869c6353704625abec16ad3ea4835f156dca560))
-
-
-### Misc
-
-- Regenerate for v1.2.6 by @vellankikoti ([6e43ace](https://github.com/vellankikoti/kubilitics/commit/6e43ace72a71610095d46d28dac7c0f1bccb996b))
-- Bump version to 1.2.7 and add release report by @vellankikoti ([1ee6162](https://github.com/vellankikoti/kubilitics/commit/1ee6162975a188a0293b872ae3cef2a4258a041f))
+- Regenerate for v1.3.1 by @vellankikoti ([59c059c](https://github.com/vellankikoti/kubilitics/commit/59c059c8c9c1cc51d67c303b9afa53ac62ead027))
+- Bump version to 1.3.2 and add release report by @vellankikoti ([accb1ea](https://github.com/vellankikoti/kubilitics/commit/accb1eae8c064b10f0d951500afb8416b0f69bbe))
 
 
 ### Tests
 
-- Count only this test's goroutines in lifecycle convergence test by @vellankikoti ([dcae005](https://github.com/vellankikoti/kubilitics/commit/dcae0052b484270fd11bfbe3305ec28990ba5b92))
-- Wait for goroutine count to settle in lifecycle convergence test by @vellankikoti ([782d9b4](https://github.com/vellankikoti/kubilitics/commit/782d9b482b573f140f9e985c0492d50859a17065))
+- Wait for the handler before asserting Flush in TestAuditLog_PassesThroughFlusher by @vellankikoti ([1a83852](https://github.com/vellankikoti/kubilitics/commit/1a838525a43e5acb27b6c422c217b60e035853a5))
 
-## [1.2.6] - 2026-12-10
-
-
-### Added
-
-- Surface real informer sync progress instead of a bare spinner by @vellankikoti ([994c01a](https://github.com/vellankikoti/kubilitics/commit/994c01a29ea780d4467ff4a25cb9d801e4675680))
-- Canonical articulation/betweenness/cascade/SPOF layer replaces drifted per-feature copies by @vellankikoti ([a685468](https://github.com/vellankikoti/kubilitics/commit/a685468e175e19cd233fd8cf83cd10e9fb5da467))
-- Result types, classifier, fix hints by @vellankikoti ([476cd12](https://github.com/vellankikoti/kubilitics/commit/476cd120545b8239a650b512c4023aa912dde02b))
-- Non-interactive bounded probe by @vellankikoti ([f967429](https://github.com/vellankikoti/kubilitics/commit/f967429272d9571740fdea448748430d2586e71d))
-- Scheduler with verdict-aware re-probe policy by @vellankikoti ([d39e926](https://github.com/vellankikoti/kubilitics/commit/d39e92612865dc0f4357700832f74de1bd544819))
-- /api/v1/preflight endpoints, kubeconfig-change re-probe, wiring by @vellankikoti ([89182a9](https://github.com/vellankikoti/kubilitics/commit/89182a954afe15d0fe397f0551d5e5000384f050))
-- Preflight client store, cluster prefs, friendly names by @vellankikoti ([c2dad91](https://github.com/vellankikoti/kubilitics/commit/c2dad9184759d8f0a738b9e3c46c2c1b8767863d))
-- Headlamp-style cluster table with preflight verdicts by @vellankikoti ([5c98160](https://github.com/vellankikoti/kubilitics/commit/5c98160078398c7de7de6ad7263fc6fadfa20c7c))
-
-
-### Documentation
-
-- Sync reference manifest with first winget-pkgs submission by @vellankikoti ([f016792](https://github.com/vellankikoti/kubilitics/commit/f016792970fbb07de9467edd864d3f05377fa033))
-- Align tagline with kubilitics.com and remove unverified competitor claims by @vellankikoti ([78178ba](https://github.com/vellankikoti/kubilitics/commit/78178baa8f200ad4600ada36f8e357a343446462))
-- Merge in the graph-canonicalization program's own detailed history by @vellankikoti ([4ab7f26](https://github.com/vellankikoti/kubilitics/commit/4ab7f26232b6157d4eaf19fd90ef98d5b0271342))
-- V1.2.6 real-artifact validation report by @vellankikoti ([2220637](https://github.com/vellankikoti/kubilitics/commit/22206370bfeac9cea65bd305b1560fbef56f9288))
-- V1.2.6 re-release addendum — dashboard-contradiction fix validation by @vellankikoti ([da47e29](https://github.com/vellankikoti/kubilitics/commit/da47e29922696871bc7a46891a79b46cd6b7bc9f))
-- Design spec and implementation plan by @vellankikoti ([39badea](https://github.com/vellankikoti/kubilitics/commit/39badea9e87f50d11689006f3903ec5dabd4b640))
-- V1.2.6 re-release addendum for cluster preflight by @vellankikoti ([d31e523](https://github.com/vellankikoti/kubilitics/commit/d31e5238e90cef50d087da841d93e9edf97b0ecb))
-
-
-### Fixed
-
-- Resolve remaining fixable npm vulnerabilities by @vellankikoti ([170148b](https://github.com/vellankikoti/kubilitics/commit/170148b9d8e435ba8e0ad7eedd260fb2bafbe659))
-- Bump Go toolchain to 1.26 and x/net, x/crypto to closed CVEs by @vellankikoti ([71c8dc1](https://github.com/vellankikoti/kubilitics/commit/71c8dc14f46ded71b8040bcf5e3cc15c2ceb4114))
-- Force-patch postcss-selector-parser and uuid via overrides by @vellankikoti ([7e19ed7](https://github.com/vellankikoti/kubilitics/commit/7e19ed7441bd4a7f91e789879f726d1d1ddfbc81))
-- Show real app version instead of hardcoded v1.0.0 by @vellankikoti ([ed3ceab](https://github.com/vellankikoti/kubilitics/commit/ed3ceab3c394051f1858e318ac456e239b7da34a))
-- Friendly cluster names and kubeconfig-context removal by @vellankikoti ([cc31a1c](https://github.com/vellankikoti/kubilitics/commit/cc31a1c7c9478a365165ef8aec0c84770e5ce3cd))
-- Resolve cross-widget state contradiction and humanize cluster errors by @vellankikoti ([dcafef4](https://github.com/vellankikoti/kubilitics/commit/dcafef44162be849b24ff5b1e27a42bae8dea371))
-- Bound each live-fallback List call independently of the 20s request ceiling by @vellankikoti ([0017944](https://github.com/vellankikoti/kubilitics/commit/0017944ccdfc07c88a0bcb6224a9572886aed840))
-- Never block the dashboard on cluster network latency for cached kinds by @vellankikoti ([3ff6495](https://github.com/vellankikoti/kubilitics/commit/3ff649510c84a9453c7973c56add476dfc72237d))
-- Stabilize cluster browsing + connection reliability at 5k-10k pod scale by @vellankikoti ([ccfcbae](https://github.com/vellankikoti/kubilitics/commit/ccfcbae26270691eb8e14eec389c91b5bbc4f8a2))
-- Close the two deferred scale follow-ups + fix a real ConfigMap stats bug by @vellankikoti ([3f6a850](https://github.com/vellankikoti/kubilitics/commit/3f6a8500566a642dcadfc3210faba186c6d83a01))
-- Handle macOS dock-reopen so closing the window never requires a force-quit by @vellankikoti ([82e1988](https://github.com/vellankikoti/kubilitics/commit/82e19882f087a246960b71c9a5fb80e50ba508a6))
-- A cluster with no live client now resolves to Unreachable, not an infinite "Checking connection…" by @vellankikoti ([1660a7f](https://github.com/vellankikoti/kubilitics/commit/1660a7f2b4d191567a0b7eefbaa5a3a727cc1ee5))
-- Apply the same per-user cluster filter everywhere, close out graph-canonicalization stragglers by @vellankikoti ([7ca3864](https://github.com/vellankikoti/kubilitics/commit/7ca3864af397d03cfb3ba7930cb3b82312722d2d))
-- Force-patch cross-spawn to close a critical CVE blocking CI by @vellankikoti ([76b2b4b](https://github.com/vellankikoti/kubilitics/commit/76b2b4b1111ce53918e844e7ec03ec489eb8517e))
-- Unify the two HOME/XDG_CONFIG_HOME test serial-lock names by @vellankikoti ([1b193ed](https://github.com/vellankikoti/kubilitics/commit/1b193ed6498abf6f38c345c50fe4b5dde4636306))
-- Force-patch cross-spawn to close a critical CVE blocking CI by @vellankikoti ([2106d7b](https://github.com/vellankikoti/kubilitics/commit/2106d7b983eac1c07fd5a99239992ce8d734ca98))
-- Unify the two HOME/XDG_CONFIG_HOME test serial-lock names by @vellankikoti ([4abb0d1](https://github.com/vellankikoti/kubilitics/commit/4abb0d1d479ee07fb99cbaef6ad5b14f79c0b461))
-- Create $HOME/.cargo/bin before copying cargo-tauri + add workflow_dispatch by @vellankikoti ([7fefa25](https://github.com/vellankikoti/kubilitics/commit/7fefa25d20872ce7bd1ec9680bc61c3e7dd1dc96))
-- Stop showing contradictory/fabricated cluster state on real enterprise clusters by @vellankikoti ([7417093](https://github.com/vellankikoti/kubilitics/commit/7417093fdb1a3a2932b345b7ac4caaf05942ecc4))
-- Make sidebar + health score read the one canonical reachability signal by @vellankikoti ([f1ed289](https://github.com/vellankikoti/kubilitics/commit/f1ed289f0e340257fffa57956e5834e8404659fd))
-- Resource-list pages' shared empty state is now reachability-aware by @vellankikoti ([7b52033](https://github.com/vellankikoti/kubilitics/commit/7b5203391bd4365ef8616a9177850a466389751c))
-
-
-### Misc
-
-- Regenerate for v1.2.5 by @vellankikoti ([eb4eff4](https://github.com/vellankikoti/kubilitics/commit/eb4eff4bfe20411d2e01f9323820cc173772d3a9))
-- Bump version to 1.2.6 by @vellankikoti ([f890ec6](https://github.com/vellankikoti/kubilitics/commit/f890ec6b07ed14f0c03f5a826afc8468d706ea7a))
-- Regenerate for v1.2.6 by @vellankikoti ([4f4529c](https://github.com/vellankikoti/kubilitics/commit/4f4529c523c1ab4768c206fccd886bed1c8d78fa))
-
-## [1.2.5] - 2026-10-14
+## [1.3.1] - 2026-12-19
 
 
 ### Added
@@ -161,6 +33,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add useClusterReachability — single source for connection status by @vellankikoti ([2dd017e](https://github.com/vellankikoti/kubilitics/commit/2dd017ef5d8612ad66a4e961070a94558ae6fad3))
 - Show last-checked staleness copy, matching the Picker by @vellankikoti ([84d4852](https://github.com/vellankikoti/kubilitics/commit/84d48528e05a5491cb7451993c37f6800ca645f0))
 - Rank by reachability and show status as visible text by @vellankikoti ([0618572](https://github.com/vellankikoti/kubilitics/commit/06185721df47af80cf7c3a73c267f72fbe9cccc0))
+- Surface real informer sync progress instead of a bare spinner by @vellankikoti ([994c01a](https://github.com/vellankikoti/kubilitics/commit/994c01a29ea780d4467ff4a25cb9d801e4675680))
+- Canonical articulation/betweenness/cascade/SPOF layer replaces drifted per-feature copies by @vellankikoti ([a685468](https://github.com/vellankikoti/kubilitics/commit/a685468e175e19cd233fd8cf83cd10e9fb5da467))
+- Result types, classifier, fix hints by @vellankikoti ([476cd12](https://github.com/vellankikoti/kubilitics/commit/476cd120545b8239a650b512c4023aa912dde02b))
+- Non-interactive bounded probe by @vellankikoti ([f967429](https://github.com/vellankikoti/kubilitics/commit/f967429272d9571740fdea448748430d2586e71d))
+- Scheduler with verdict-aware re-probe policy by @vellankikoti ([d39e926](https://github.com/vellankikoti/kubilitics/commit/d39e92612865dc0f4357700832f74de1bd544819))
+- /api/v1/preflight endpoints, kubeconfig-change re-probe, wiring by @vellankikoti ([89182a9](https://github.com/vellankikoti/kubilitics/commit/89182a954afe15d0fe397f0551d5e5000384f050))
+- Preflight client store, cluster prefs, friendly names by @vellankikoti ([c2dad91](https://github.com/vellankikoti/kubilitics/commit/c2dad9184759d8f0a738b9e3c46c2c1b8767863d))
+- Headlamp-style cluster table with preflight verdicts by @vellankikoti ([5c98160](https://github.com/vellankikoti/kubilitics/commit/5c98160078398c7de7de6ad7263fc6fadfa20c7c))
+- Server-side facets so cards and card filters are exact on lists >= 5000 rows by @vellankikoti ([f60014d](https://github.com/vellankikoti/kubilitics/commit/f60014d36258d37f9a56107e788fc7f4c366fbc9))
+- Experimental feature flags, truthful capacity/metrics, honest README by @vellankikoti ([a4e2d24](https://github.com/vellankikoti/kubilitics/commit/a4e2d243febb8f6a7f7a523171d216992e2f4cf5))
 
 
 ### Documentation
@@ -169,6 +51,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add reconciled KNOWN-ISSUES.md as single source of truth by @vellankikoti ([ab40ee8](https://github.com/vellankikoti/kubilitics/commit/ab40ee8f93940ac8859234603970ca2a286bc13f))
 - Mark Phase 11 (WebSocket isolation) complete, correct stale status by @vellankikoti ([2186ee6](https://github.com/vellankikoti/kubilitics/commit/2186ee605acdb5fa9a674b19921bb1134e66ee49))
 - V1.2.5 real-artifact validation report by @vellankikoti ([2931c3e](https://github.com/vellankikoti/kubilitics/commit/2931c3eb45f3dc3d7dcc94aa0a44057fb67bd57a))
+- Sync reference manifest with first winget-pkgs submission by @vellankikoti ([f016792](https://github.com/vellankikoti/kubilitics/commit/f016792970fbb07de9467edd864d3f05377fa033))
+- Align tagline with kubilitics.com and remove unverified competitor claims by @vellankikoti ([78178ba](https://github.com/vellankikoti/kubilitics/commit/78178baa8f200ad4600ada36f8e357a343446462))
+- Merge in the graph-canonicalization program's own detailed history by @vellankikoti ([4ab7f26](https://github.com/vellankikoti/kubilitics/commit/4ab7f26232b6157d4eaf19fd90ef98d5b0271342))
+- V1.2.6 real-artifact validation report by @vellankikoti ([2220637](https://github.com/vellankikoti/kubilitics/commit/22206370bfeac9cea65bd305b1560fbef56f9288))
+- V1.2.6 re-release addendum — dashboard-contradiction fix validation by @vellankikoti ([da47e29](https://github.com/vellankikoti/kubilitics/commit/da47e29922696871bc7a46891a79b46cd6b7bc9f))
+- Design spec and implementation plan by @vellankikoti ([39badea](https://github.com/vellankikoti/kubilitics/commit/39badea9e87f50d11689006f3903ec5dabd4b640))
+- V1.2.6 re-release addendum for cluster preflight by @vellankikoti ([d31e523](https://github.com/vellankikoti/kubilitics/commit/d31e5238e90cef50d087da841d93e9edf97b0ecb))
+- Add stability gap audit and task list (gaps.md) by @vellankikoti ([f2eb210](https://github.com/vellankikoti/kubilitics/commit/f2eb210d8b215af784f9ac023c1ce3aa8a80999f))
 
 
 ### Fixed
@@ -199,6 +89,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove nested <button> and fix its accessible name by @vellankikoti ([28896d8](https://github.com/vellankikoti/kubilitics/commit/28896d83f51ccfbc429706daac872b39b766d786))
 - Guard resource.metadata access across 35 list pages by @vellankikoti ([4c424fb](https://github.com/vellankikoti/kubilitics/commit/4c424fb7350bbaebc3a651e6648382812dfa9076))
 - UseHealthScore crashes when backend overview omits health by @vellankikoti ([ba56b09](https://github.com/vellankikoti/kubilitics/commit/ba56b0951aa1543a1de91da9a264a5d6563bbe44))
+- Resolve remaining fixable npm vulnerabilities by @vellankikoti ([170148b](https://github.com/vellankikoti/kubilitics/commit/170148b9d8e435ba8e0ad7eedd260fb2bafbe659))
+- Bump Go toolchain to 1.26 and x/net, x/crypto to closed CVEs by @vellankikoti ([71c8dc1](https://github.com/vellankikoti/kubilitics/commit/71c8dc14f46ded71b8040bcf5e3cc15c2ceb4114))
+- Force-patch postcss-selector-parser and uuid via overrides by @vellankikoti ([7e19ed7](https://github.com/vellankikoti/kubilitics/commit/7e19ed7441bd4a7f91e789879f726d1d1ddfbc81))
+- Show real app version instead of hardcoded v1.0.0 by @vellankikoti ([ed3ceab](https://github.com/vellankikoti/kubilitics/commit/ed3ceab3c394051f1858e318ac456e239b7da34a))
+- Friendly cluster names and kubeconfig-context removal by @vellankikoti ([cc31a1c](https://github.com/vellankikoti/kubilitics/commit/cc31a1c7c9478a365165ef8aec0c84770e5ce3cd))
+- Resolve cross-widget state contradiction and humanize cluster errors by @vellankikoti ([dcafef4](https://github.com/vellankikoti/kubilitics/commit/dcafef44162be849b24ff5b1e27a42bae8dea371))
+- Bound each live-fallback List call independently of the 20s request ceiling by @vellankikoti ([0017944](https://github.com/vellankikoti/kubilitics/commit/0017944ccdfc07c88a0bcb6224a9572886aed840))
+- Never block the dashboard on cluster network latency for cached kinds by @vellankikoti ([3ff6495](https://github.com/vellankikoti/kubilitics/commit/3ff649510c84a9453c7973c56add476dfc72237d))
+- Stabilize cluster browsing + connection reliability at 5k-10k pod scale by @vellankikoti ([ccfcbae](https://github.com/vellankikoti/kubilitics/commit/ccfcbae26270691eb8e14eec389c91b5bbc4f8a2))
+- Close the two deferred scale follow-ups + fix a real ConfigMap stats bug by @vellankikoti ([3f6a850](https://github.com/vellankikoti/kubilitics/commit/3f6a8500566a642dcadfc3210faba186c6d83a01))
+- Handle macOS dock-reopen so closing the window never requires a force-quit by @vellankikoti ([82e1988](https://github.com/vellankikoti/kubilitics/commit/82e19882f087a246960b71c9a5fb80e50ba508a6))
+- A cluster with no live client now resolves to Unreachable, not an infinite "Checking connection…" by @vellankikoti ([1660a7f](https://github.com/vellankikoti/kubilitics/commit/1660a7f2b4d191567a0b7eefbaa5a3a727cc1ee5))
+- Apply the same per-user cluster filter everywhere, close out graph-canonicalization stragglers by @vellankikoti ([7ca3864](https://github.com/vellankikoti/kubilitics/commit/7ca3864af397d03cfb3ba7930cb3b82312722d2d))
+- Force-patch cross-spawn to close a critical CVE blocking CI by @vellankikoti ([76b2b4b](https://github.com/vellankikoti/kubilitics/commit/76b2b4b1111ce53918e844e7ec03ec489eb8517e))
+- Unify the two HOME/XDG_CONFIG_HOME test serial-lock names by @vellankikoti ([1b193ed](https://github.com/vellankikoti/kubilitics/commit/1b193ed6498abf6f38c345c50fe4b5dde4636306))
+- Force-patch cross-spawn to close a critical CVE blocking CI by @vellankikoti ([2106d7b](https://github.com/vellankikoti/kubilitics/commit/2106d7b983eac1c07fd5a99239992ce8d734ca98))
+- Unify the two HOME/XDG_CONFIG_HOME test serial-lock names by @vellankikoti ([4abb0d1](https://github.com/vellankikoti/kubilitics/commit/4abb0d1d479ee07fb99cbaef6ad5b14f79c0b461))
+- Create $HOME/.cargo/bin before copying cargo-tauri + add workflow_dispatch by @vellankikoti ([7fefa25](https://github.com/vellankikoti/kubilitics/commit/7fefa25d20872ce7bd1ec9680bc61c3e7dd1dc96))
+- Stop showing contradictory/fabricated cluster state on real enterprise clusters by @vellankikoti ([7417093](https://github.com/vellankikoti/kubilitics/commit/7417093fdb1a3a2932b345b7ac4caaf05942ecc4))
+- Make sidebar + health score read the one canonical reachability signal by @vellankikoti ([f1ed289](https://github.com/vellankikoti/kubilitics/commit/f1ed289f0e340257fffa57956e5834e8404659fd))
+- Resource-list pages' shared empty state is now reachability-aware by @vellankikoti ([7b52033](https://github.com/vellankikoti/kubilitics/commit/7b5203391bd4365ef8616a9177850a466389751c))
+- Harden WebSocket hub, topology pipeline, null contract and origin/rate-limit security by @vellankikoti ([6f94cd8](https://github.com/vellankikoti/kubilitics/commit/6f94cd89a7afebd3cb16de072ff66fd0324534f5))
+- Sidebar update loop, paginated live updates, topology refresh by @vellankikoti ([d6e1ad1](https://github.com/vellankikoti/kubilitics/commit/d6e1ad17da528a811ab62e807a0fba6f97137f21))
+- Truthful list cards, filters, counters and dashboard utilization by @vellankikoti ([6581bc4](https://github.com/vellankikoti/kubilitics/commit/6581bc42880e49111005165a34a40b7e5c25a949))
+- Remove per-row request fan-outs, make every card count what it filters by @vellankikoti ([6be7689](https://github.com/vellankikoti/kubilitics/commit/6be768978a06499d823cab516ae164cbdcd261f0))
+- Derive endpoint health from EndpointSlices, not deprecated core/v1 Endpoints by @vellankikoti ([6869c63](https://github.com/vellankikoti/kubilitics/commit/6869c6353704625abec16ad3ea4835f156dca560))
+- Stop cancelled requests marking healthy clusters unreachable; probe health independently by @vellankikoti ([1b1e2bd](https://github.com/vellankikoti/kubilitics/commit/1b1e2bd555dedae06dc71bdbdc0c786fe98eadc7))
+- Resolve 26 Dependabot and 33 code-scanning dependency alerts by @vellankikoti ([51887da](https://github.com/vellankikoti/kubilitics/commit/51887da9b8f7fce7ed0013974ce4e2cf9efa5a08))
+- Call feature-flag hooks before early returns in GenericResourceDetail by @vellankikoti ([c53eac7](https://github.com/vellankikoti/kubilitics/commit/c53eac753f230eb4fd9d37d9310e352b487ee700))
+- Metrics hint, pod counts, node memory formatting by @vellankikoti ([ca4a27c](https://github.com/vellankikoti/kubilitics/commit/ca4a27c236619fa55a6b840f5a37d79f17547c17))
 
 
 ### Misc
@@ -208,6 +128,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Untrack KNOWN-ISSUES.md, gitignore it going forward by @vellankikoti ([0595ea7](https://github.com/vellankikoti/kubilitics/commit/0595ea73e0f0a10c3b911ecacc1d14dc9c93996a))
 - Remove dead Dashboard.tsx page + orphaned dashboard components by @vellankikoti ([3104755](https://github.com/vellankikoti/kubilitics/commit/3104755b5a4202e487423c40086f9626559a7182))
 - Bump version to 1.2.5 by @vellankikoti ([a2b8615](https://github.com/vellankikoti/kubilitics/commit/a2b861570a7e6f2832a56043cf94ebfe84e3d535))
+- Regenerate for v1.2.5 by @vellankikoti ([eb4eff4](https://github.com/vellankikoti/kubilitics/commit/eb4eff4bfe20411d2e01f9323820cc173772d3a9))
+- Bump version to 1.2.6 by @vellankikoti ([f890ec6](https://github.com/vellankikoti/kubilitics/commit/f890ec6b07ed14f0c03f5a826afc8468d706ea7a))
+- Regenerate for v1.2.6 by @vellankikoti ([4f4529c](https://github.com/vellankikoti/kubilitics/commit/4f4529c523c1ab4768c206fccd886bed1c8d78fa))
+- Regenerate for v1.2.6 by @vellankikoti ([6e43ace](https://github.com/vellankikoti/kubilitics/commit/6e43ace72a71610095d46d28dac7c0f1bccb996b))
+- Bump version to 1.2.7 and add release report by @vellankikoti ([1ee6162](https://github.com/vellankikoti/kubilitics/commit/1ee6162975a188a0293b872ae3cef2a4258a041f))
+- Regenerate for v1.2.7 by @vellankikoti ([40f7afd](https://github.com/vellankikoti/kubilitics/commit/40f7afd6e030f8e647e8855fbf821e13d6362422))
+- Bump version to 1.2.8 and add release report by @vellankikoti ([481d908](https://github.com/vellankikoti/kubilitics/commit/481d908ba0da0cb830fb132638fae7f1a1c76df2))
+- Regenerate for v1.2.8 by @vellankikoti ([451a677](https://github.com/vellankikoti/kubilitics/commit/451a677f33bd64d96634398d2a48847be59d35da))
+- Bump version to 1.2.9 and add release report by @vellankikoti ([24833a2](https://github.com/vellankikoti/kubilitics/commit/24833a29a2b48d4f7aca06149ece46ca3ac4aa86))
+- Regenerate for v1.2.9 by @vellankikoti ([b713714](https://github.com/vellankikoti/kubilitics/commit/b713714589de41096f1a2b4d271321af480a5636))
+- Bump version to 1.3.0 and add release report by @vellankikoti ([95b0f12](https://github.com/vellankikoti/kubilitics/commit/95b0f1237d18a772abd5afe6e200131818928226))
+- Regenerate for v1.3.0 by @vellankikoti ([0c23dbf](https://github.com/vellankikoti/kubilitics/commit/0c23dbf778adec75e7898710876d9bc258daa1a8))
+- Bump version to 1.3.1, add release report, make smoke check wait for the server by @vellankikoti ([3cb3cd2](https://github.com/vellankikoti/kubilitics/commit/3cb3cd2ec8001b0ba6e842d813d333f3dd4ccf8f))
 
 
 ### Tests
@@ -217,6 +150,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lock cluster membership to match presence's registered list by @vellankikoti ([e543d4f](https://github.com/vellankikoti/kubilitics/commit/e543d4fc30bace03439595bcf2a06bdfe18aacd1))
 - Add large-cluster FULL-mode BFS benchmark by @vellankikoti ([451db1e](https://github.com/vellankikoti/kubilitics/commit/451db1e41726c731c4acc3ad04958e1aa264dfe4))
 - Investigate V2-vs-graph relationship engine duplication by @vellankikoti ([c1152b4](https://github.com/vellankikoti/kubilitics/commit/c1152b49dfc7c966460a3fabf2fa4c1eceadcf92))
+- Count only this test's goroutines in lifecycle convergence test by @vellankikoti ([dcae005](https://github.com/vellankikoti/kubilitics/commit/dcae0052b484270fd11bfbe3305ec28990ba5b92))
+- Wait for goroutine count to settle in lifecycle convergence test by @vellankikoti ([782d9b4](https://github.com/vellankikoti/kubilitics/commit/782d9b482b573f140f9e985c0492d50859a17065))
 
 ## [1.2.4] - 2026-10-11
 
@@ -228,6 +163,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- UI reliability audit findings and release plan (Oct 2026) by @vellankikoti ([5cda11c](https://github.com/vellankikoti/kubilitics/commit/5cda11ce09394248e7c9133c93d93bde76751057))
+- Round 2 audit findings + grounded Headlamp comparison by @vellankikoti ([9bad44f](https://github.com/vellankikoti/kubilitics/commit/9bad44f2b59e41575ce3bcbc53078782052de929))
+- Issue-count accounting toward the 50-per-release bar (46/50) by @vellankikoti ([1eb4d18](https://github.com/vellankikoti/kubilitics/commit/1eb4d18815eacfc3da77caea70c64f07117e2f33))
+- 50-issue floor reached for this release by @vellankikoti ([caa9ca9](https://github.com/vellankikoti/kubilitics/commit/caa9ca9f1492b9e39ca4f798c2f4b03de11b59bb))
+- V1.2.3 real-artifact validation report by @vellankikoti ([887b40f](https://github.com/vellankikoti/kubilitics/commit/887b40f1689ce884e497ea57e0f261a259d00892))
 - Add standalone CODE_OF_CONDUCT.md, close .gitignore gaps by @vellankikoti ([b1242d6](https://github.com/vellankikoti/kubilitics/commit/b1242d694e91812909685d91b6abbca7eb7175e0))
 - Correct KNOWN-ISSUES.md re: ProjectDetailPage Connect fix completeness by @vellankikoti ([455761f](https://github.com/vellankikoti/kubilitics/commit/455761f8db8e98a887ed81bba126b687e0a28ad0))
 - Correct stale upstream-sync claim in RELEASE-PROCESS.md by @vellankikoti ([d752b3f](https://github.com/vellankikoti/kubilitics/commit/d752b3feb556db3ea21794b9c0e8b68a66c854c1))
@@ -243,6 +183,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Surface silent data-fetch failures instead of rendering 0 by @vellankikoti ([e3109db](https://github.com/vellankikoti/kubilitics/commit/e3109db44bfa1ad2a2d41a19d49c499c2c36f09b))
+- Harden array-spread sites against non-array API data ("X is not iterable") by @vellankikoti ([88f755b](https://github.com/vellankikoti/kubilitics/commit/88f755bd8b4c13e96878ad0edc1d4dc3753809c8))
+- Batch 2 — dashboard health score, simulation/health-issue crashes, 4 more silent-failure hooks by @vellankikoti ([bb1b60b](https://github.com/vellankikoti/kubilitics/commit/bb1b60b79aa2b80b9e8f2bd3d658cedd23d28266))
+- Panic recovery on all 18 unprotected goroutines + silent-failure fixes by @vellankikoti ([68dec4a](https://github.com/vellankikoti/kubilitics/commit/68dec4a6bc90118c66df3e5f7d154fd572cf494d))
+- Batch 3 — 4 Dashboard widgets silently showed 0/stable on fetch failure by @vellankikoti ([5382875](https://github.com/vellankikoti/kubilitics/commit/53828751890c844133907d426326da1ebc19eed7))
+- Round 2 batch 1 — pod status, metrics, project dialogs by @vellankikoti ([6cc8458](https://github.com/vellankikoti/kubilitics/commit/6cc84585fd2861791501d666365c08dd41965317))
+- Round 2 batch 2 — 8 more goroutine panic sites + audit-event logging by @vellankikoti ([4784894](https://github.com/vellankikoti/kubilitics/commit/4784894d8cd91f26658cad549c9ea9d392cb7f7e))
+- Harden clusterPresenceStore against non-array snapshot fields by @vellankikoti ([12a4860](https://github.com/vellankikoti/kubilitics/commit/12a4860e1327b1d1ceb94291e618bf7b177ec7c8))
+- Round 2 batch 3 — scanner panic recovery + 3 silent-failure fixes by @vellankikoti ([3238253](https://github.com/vellankikoti/kubilitics/commit/3238253ffb2b5f2cd6e4e99795aea902f698b86d))
+- Goroutine + HTTP connection leaks on client disconnect / retry by @vellankikoti ([45da7de](https://github.com/vellankikoti/kubilitics/commit/45da7dedbf1e4166702bcf44062e1e7e05bdb060))
+- Scope keepPreviousData to the same cluster (cluster-switch race) by @vellankikoti ([d571816](https://github.com/vellankikoti/kubilitics/commit/d571816469ebde7ac566b3a3e5235ea01d1c5389))
+- Bound workloads.go's live-API pods fallback to 5000 by @vellankikoti ([1359d62](https://github.com/vellankikoti/kubilitics/commit/1359d6256f1bdc71f8d30100f9ed1e5796c1af37))
+- Suppress staticcheck SA1019 for intentional corev1.Endpoints usage by @vellankikoti ([7a441f3](https://github.com/vellankikoti/kubilitics/commit/7a441f301225ca1b3c4c3c521fc9bb8bb0fa1f8a))
 - Changelog workflow reuses one branch instead of one per tag by @vellankikoti ([bd71d91](https://github.com/vellankikoti/kubilitics/commit/bd71d9126078319ca12e493a1e1ddd3c76e96c70))
 - Restore missing Apache-2.0 APPENDIX section by @vellankikoti ([1e3e6d7](https://github.com/vellankikoti/kubilitics/commit/1e3e6d72fa77889806f0a3d6af59670654ddfd0d))
 - Close review gaps from Batch 1's informer-cache rollout by @vellankikoti ([50f280f](https://github.com/vellankikoti/kubilitics/commit/50f280faba81c24918648ee25bf89d23e2306560))
@@ -322,34 +275,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix flaky hangingSource race under -race, stress-verified by @vellankikoti ([b5d4761](https://github.com/vellankikoti/kubilitics/commit/b5d4761581a380421bd0561c009fbd02d9a55747))
 - Fix mock pointing at the wrong module specifier by @vellankikoti ([cc789ec](https://github.com/vellankikoti/kubilitics/commit/cc789ec207ef494eac6ff6003aaf1113ab007637))
 - Close remaining resources.go mutation-path gaps by @vellankikoti ([4833ecb](https://github.com/vellankikoti/kubilitics/commit/4833ecb5c323b53148a741a56f3e6ec789a2c3eb))
-
-## [1.2.3] - 2026-10-06
-
-
-### Documentation
-
-- UI reliability audit findings and release plan (Oct 2026) by @vellankikoti ([5cda11c](https://github.com/vellankikoti/kubilitics/commit/5cda11ce09394248e7c9133c93d93bde76751057))
-- Round 2 audit findings + grounded Headlamp comparison by @vellankikoti ([9bad44f](https://github.com/vellankikoti/kubilitics/commit/9bad44f2b59e41575ce3bcbc53078782052de929))
-- Issue-count accounting toward the 50-per-release bar (46/50) by @vellankikoti ([1eb4d18](https://github.com/vellankikoti/kubilitics/commit/1eb4d18815eacfc3da77caea70c64f07117e2f33))
-- 50-issue floor reached for this release by @vellankikoti ([caa9ca9](https://github.com/vellankikoti/kubilitics/commit/caa9ca9f1492b9e39ca4f798c2f4b03de11b59bb))
-- V1.2.3 real-artifact validation report by @vellankikoti ([887b40f](https://github.com/vellankikoti/kubilitics/commit/887b40f1689ce884e497ea57e0f261a259d00892))
-
-
-### Fixed
-
-- Surface silent data-fetch failures instead of rendering 0 by @vellankikoti ([e3109db](https://github.com/vellankikoti/kubilitics/commit/e3109db44bfa1ad2a2d41a19d49c499c2c36f09b))
-- Harden array-spread sites against non-array API data ("X is not iterable") by @vellankikoti ([88f755b](https://github.com/vellankikoti/kubilitics/commit/88f755bd8b4c13e96878ad0edc1d4dc3753809c8))
-- Batch 2 — dashboard health score, simulation/health-issue crashes, 4 more silent-failure hooks by @vellankikoti ([bb1b60b](https://github.com/vellankikoti/kubilitics/commit/bb1b60b79aa2b80b9e8f2bd3d658cedd23d28266))
-- Panic recovery on all 18 unprotected goroutines + silent-failure fixes by @vellankikoti ([68dec4a](https://github.com/vellankikoti/kubilitics/commit/68dec4a6bc90118c66df3e5f7d154fd572cf494d))
-- Batch 3 — 4 Dashboard widgets silently showed 0/stable on fetch failure by @vellankikoti ([5382875](https://github.com/vellankikoti/kubilitics/commit/53828751890c844133907d426326da1ebc19eed7))
-- Round 2 batch 1 — pod status, metrics, project dialogs by @vellankikoti ([6cc8458](https://github.com/vellankikoti/kubilitics/commit/6cc84585fd2861791501d666365c08dd41965317))
-- Round 2 batch 2 — 8 more goroutine panic sites + audit-event logging by @vellankikoti ([4784894](https://github.com/vellankikoti/kubilitics/commit/4784894d8cd91f26658cad549c9ea9d392cb7f7e))
-- Harden clusterPresenceStore against non-array snapshot fields by @vellankikoti ([12a4860](https://github.com/vellankikoti/kubilitics/commit/12a4860e1327b1d1ceb94291e618bf7b177ec7c8))
-- Round 2 batch 3 — scanner panic recovery + 3 silent-failure fixes by @vellankikoti ([3238253](https://github.com/vellankikoti/kubilitics/commit/3238253ffb2b5f2cd6e4e99795aea902f698b86d))
-- Goroutine + HTTP connection leaks on client disconnect / retry by @vellankikoti ([45da7de](https://github.com/vellankikoti/kubilitics/commit/45da7dedbf1e4166702bcf44062e1e7e05bdb060))
-- Scope keepPreviousData to the same cluster (cluster-switch race) by @vellankikoti ([d571816](https://github.com/vellankikoti/kubilitics/commit/d571816469ebde7ac566b3a3e5235ea01d1c5389))
-- Bound workloads.go's live-API pods fallback to 5000 by @vellankikoti ([1359d62](https://github.com/vellankikoti/kubilitics/commit/1359d6256f1bdc71f8d30100f9ed1e5796c1af37))
-- Suppress staticcheck SA1019 for intentional corev1.Endpoints usage by @vellankikoti ([7a441f3](https://github.com/vellankikoti/kubilitics/commit/7a441f301225ca1b3c4c3c521fc9bb8bb0fa1f8a))
 
 ## [1.2.2] - 2026-10-05
 
@@ -444,243 +369,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add OTel spans to AI execution paths by @vellankikoti ([7cf9edb](https://github.com/vellankikoti/kubilitics/commit/7cf9edb7aa48bac1620d7d7b4c7a83e5451af49c))
-- PostgreSQL + Redis config plumbing and schema verification by @vellankikoti ([d83cabc](https://github.com/vellankikoti/kubilitics/commit/d83cabc51e84874a7416f3de39c8a534d19bdbf1))
-- Execution plane classification — thinking vs execution metrics by @vellankikoti ([94a5daf](https://github.com/vellankikoti/kubilitics/commit/94a5daf686d8f080b1bf80965fea86bd1e6b4851))
-- Token counts + deployment health status in AI responses by @vellankikoti ([6e113af](https://github.com/vellankikoti/kubilitics/commit/6e113af8fdec5bf212e2f3252c43626471d82424))
-- Persist past sessions — History dropdown in ChatHeader by @vellankikoti ([4b6aa0e](https://github.com/vellankikoti/kubilitics/commit/4b6aa0e5ac39edaacaf7f029edd13f0348ffef7c))
-- Headlamp-style AddClusterDialog — detected contexts as primary path by @vellankikoti ([5fe69d4](https://github.com/vellankikoti/kubilitics/commit/5fe69d47f0c8f95cb9114f1721cdf7549830a839))
-- Two-pane cluster onboarding — list left, add-cluster right by @vellankikoti ([db6835b](https://github.com/vellankikoti/kubilitics/commit/db6835bf14ffaf5c82c588c83812666f2561a717))
-- Auto-hotwire active LLM profile on brain start by @vellankikoti ([7b16403](https://github.com/vellankikoti/kubilitics/commit/7b164039e1afce388f0e425e2994ccc7775f90fd))
-- Prominent API key error banner above input by @vellankikoti ([4731ceb](https://github.com/vellankikoti/kubilitics/commit/4731cebdd2014afa1192e7797a0ee96d5db833ac))
-
-
-### Changed
-
-- Extract k8siface narrow interfaces to reduce coupling by @vellankikoti ([338b05c](https://github.com/vellankikoti/kubilitics/commit/338b05c78a141560cf7a1a0ae23c30397865ab96))
-
-
-### Documentation
-
-- CHANGELOG + AI-CAPABILITIES updated for release by @vellankikoti ([7bdc0a7](https://github.com/vellankikoti/kubilitics/commit/7bdc0a72ab9e30265cc86356ff08fde2481a704a))
-
-
-### Fixed
-
-- Add causal_chains migration + wire EnsureTables on startup by @vellankikoti ([2563f29](https://github.com/vellankikoti/kubilitics/commit/2563f29845ae5b79c27bcb93bb353b758a28b37a))
-- Dynamic brain gRPC port — fall back when 50061 is occupied by @vellankikoti ([0f6260c](https://github.com/vellankikoti/kubilitics/commit/0f6260c9ba1c747d01aaf9fedc90ffc64fa8f866))
-- Silence dead_code warning on save_ai_config_inner by @vellankikoti ([6f3292d](https://github.com/vellankikoti/kubilitics/commit/6f3292d08c8dc051da1267238529d80cfd98d5fc))
-- Permanently suppress transient brain-unreachable errors from UI by @vellankikoti ([4be7b13](https://github.com/vellankikoti/kubilitics/commit/4be7b133dc0cbb7620a24242155c42f8997e29f4))
-- Commit headers before Flush to prevent streaming response corruption by @vellankikoti ([e622152](https://github.com/vellankikoti/kubilitics/commit/e622152a7f789edbf155987da654010713dc65d3))
-- Plug WriteHeader forward path + add regression tests by @vellankikoti ([73ac48f](https://github.com/vellankikoti/kubilitics/commit/73ac48f71537c06fad27b3dd10835b96b0c4b8f7))
-- Brain auto-discovers backend port after Tauri health-monitor restart by @vellankikoti ([d26faee](https://github.com/vellankikoti/kubilitics/commit/d26faee50075d949cf8cf88c697db9a85fb1f160))
-- Correct namespace labels, token counts, and text selection by @vellankikoti ([fc26b1b](https://github.com/vellankikoti/kubilitics/commit/fc26b1bce684d4c4526c704245c8481ae3395f61))
-- Deployment status + namespace label root causes by @vellankikoti ([16e5ab4](https://github.com/vellankikoti/kubilitics/commit/16e5ab4eb821135de8be00220ba49efa7d4553f8))
-- Namespace label reads from data + header offset fixes blue line by @vellankikoti ([7c2ed8f](https://github.com/vellankikoti/kubilitics/commit/7c2ed8f24a9356f0ab342bd07e905d4cdb91ae23))
-- Merge duplicate style props — restores drag-resize width by @vellankikoti ([d2d85d7](https://github.com/vellankikoti/kubilitics/commit/d2d85d77cd7e5757132747968676d92ec0a6de89))
-- Eliminate Unknown status for all K8s resource kinds by @vellankikoti ([af0eb1d](https://github.com/vellankikoti/kubilitics/commit/af0eb1da8c00076c9cdd9b86506acb8b0a4f1152))
-- Route 'list services' to list_resources, not observe_services_by_filter by @vellankikoti ([28e6333](https://github.com/vellankikoti/kubilitics/commit/28e63333f12a9ab5fb4d85e1581be8f4faea74c7))
-- Stop LLM completer hallucinating namespace in all-namespace results by @vellankikoti ([8b9ea50](https://github.com/vellankikoti/kubilitics/commit/8b9ea50b81128618afde2276e19227dadde243af))
-- Route describe/inspect queries to inspect_<kind> tools, not list_resources by @vellankikoti ([4d4fc26](https://github.com/vellankikoti/kubilitics/commit/4d4fc261e7a028009f91e33d8c7edf8264117469))
-- Remove action_* tools from LLM registry — use execution tools instead by @vellankikoti ([1a048c2](https://github.com/vellankikoti/kubilitics/commit/1a048c2a02a3a1e63ef4b1d0f84268c623d05254))
-- Observe_services_by_filter adds summary field so LLM distinguishes healthy vs missing by @vellankikoti ([92bb6f7](https://github.com/vellankikoti/kubilitics/commit/92bb6f76a57f33391eac960a5dd61fba72a7ae28))
-- Replace raw-data dumps with compact findings in Tier-1 analysis tools by @vellankikoti ([4668562](https://github.com/vellankikoti/kubilitics/commit/4668562c742b97d6d2e6833c9848d324923a5c4e))
-- Add 'explain' and other query patterns to inspect routing; forbid get_resource for user queries by @vellankikoti ([d911317](https://github.com/vellankikoti/kubilitics/commit/d9113179ab4c224c6de823729e09eb8a53ee26a6))
-- Plan_* tools return compact findings instead of raw K8s JSON dumps by @vellankikoti ([30e4277](https://github.com/vellankikoti/kubilitics/commit/30e42773958e78b309a0afb57fdd8acc98619d35))
-- Narrate_* tools return compact summaries instead of raw K8s JSON dumps by @vellankikoti ([860855b](https://github.com/vellankikoti/kubilitics/commit/860855b22670c0ddda6aef14e360f7774315fe20))
-- Recommend_*/security_*/cost_*/automation_* replace raw K8s dumps with compact findings by @vellankikoti ([0f5e9f6](https://github.com/vellankikoti/kubilitics/commit/0f5e9f63b61a239cb4e2ee4eca49ded8a0166c19))
-- Data_source field + execution tools rewired to REST by @vellankikoti ([a1b5838](https://github.com/vellankikoti/kubilitics/commit/a1b5838661396f344837efff825f41ae50030a9c))
-- 5 production-readiness fixes from systematic audit by @vellankikoti ([0ccd659](https://github.com/vellankikoti/kubilitics/commit/0ccd6595994d73b531d2b2f37d7e8ce563d48703))
-- Cluster picker — back button + auto-open add dialog from nav by @vellankikoti ([74e18e5](https://github.com/vellankikoti/kubilitics/commit/74e18e5e409a3daa4e28017d7e4d218bed980b4a))
-- Remove redundant overlay — picker page IS the add-cluster screen by @vellankikoti ([462daf0](https://github.com/vellankikoti/kubilitics/commit/462daf0996257c8932a8b1f0cd7858d678bb1236))
-- Cluster picker — equal panes, bottom action bar, no top back button by @vellankikoti ([0724ce1](https://github.com/vellankikoti/kubilitics/commit/0724ce11547705744335ed02bdb93e270088cf77))
-- Logo size, prominent tab switcher, rename Paste KubeConfig by @vellankikoti ([40d0157](https://github.com/vellankikoti/kubilitics/commit/40d0157b4fbbab6c8ddae35ea2edf9b4746026fb))
-- Action bar buttons — red Cancel, blue Add Cluster, equal size by @vellankikoti ([42b54e3](https://github.com/vellankikoti/kubilitics/commit/42b54e394809ae27fe77f1546c31321700ff5ac9))
-- Add Cluster always enabled on upload tab — click opens file picker by @vellankikoti ([12c0b1b](https://github.com/vellankikoti/kubilitics/commit/12c0b1b7e89a37053bf68e40328a7bc8bedd1396))
-- Cancel button — outline variant using theme border color by @vellankikoti ([036ffd2](https://github.com/vellankikoti/kubilitics/commit/036ffd20057d2fc71e9f59d893b1d37c63970be5))
-- Consistent multi-container tab switching and new sessions by @vellankikoti ([72eb62b](https://github.com/vellankikoti/kubilitics/commit/72eb62be338755dceb3dfadb2a10da0ebac473fe))
-- Preserve history across container switches; fix AI panel z-index by @vellankikoti ([c786d5c](https://github.com/vellankikoti/kubilitics/commit/c786d5c1557a10a00a1a34e80ae539d279e6935c))
-- Remove duplicate container bar, fix + picker clipping by @vellankikoti ([2eafae5](https://github.com/vellankikoti/kubilitics/commit/2eafae5fbac606bec756aa27d6e618256a8986f4))
-- Garbled text after Terminal↔FileExplorer tab switch by @vellankikoti ([bb7488e](https://github.com/vellankikoti/kubilitics/commit/bb7488e07016302f7cb1ce949e44db3c28e7f676))
-- E2e audit — timer leaks, auto-reconnect, connecting timeout by @vellankikoti ([68e8014](https://github.com/vellankikoti/kubilitics/commit/68e8014347c155cb2dd90b4303e2041ba9c46322))
-- Url joining, missing headers, cleaner error display by @vellankikoti ([a8cde1d](https://github.com/vellankikoti/kubilitics/commit/a8cde1d00310c34caabc08dc7b372340f6f08e9e))
-- Detect and auto-fix OpenRouter misconfigured as Anthropic by @vellankikoti ([95f472a](https://github.com/vellankikoti/kubilitics/commit/95f472a85cbd8200cfbe9a9f9ec8fc8f76604f94))
-- Three bugs causing the blink+reconnect loop by @vellankikoti ([c96de65](https://github.com/vellankikoti/kubilitics/commit/c96de65bb4899c385afd073639a0c07f57331dfa))
-- Refresh directory when switching from Terminal tab by @vellankikoti ([b71b7a4](https://github.com/vellankikoti/kubilitics/commit/b71b7a44503cf8ea50f2027ff7b3652c0a011d8e))
-- Connect only when visible — eliminates double prompt by @vellankikoti ([7cceda8](https://github.com/vellankikoti/kubilitics/commit/7cceda80633d07b28f9d4d3327bff6155f0c5903))
-- Session staleness after brain restart + cleaner error messages by @vellankikoti ([a7bc3c9](https://github.com/vellankikoti/kubilitics/commit/a7bc3c956df604600782557c43bd8f1d40999519))
-- Stop reporting AI Ready when API key is invalid (401/403) by @vellankikoti ([05cb2b9](https://github.com/vellankikoti/kubilitics/commit/05cb2b9575d236ef3d36d8e52b8cffccdb5116bf))
-- Show all pods — slim list items, 16KB cap, total_count from backend by @vellankikoti ([3fdbb06](https://github.com/vellankikoti/kubilitics/commit/3fdbb062ba91dade7ea11ab05d0f94c1e858561d))
-- Install create-dmg before Tauri macOS DMG build by @vellankikoti ([c109ad2](https://github.com/vellankikoti/kubilitics/commit/c109ad2f225a2a970f75833933188247d7983ad5))
-- Update Tauri 2.10.3→2.11.2, wry→0.55.1, tao→0.35.2 for macOS 26 support by @vellankikoti ([f3d5e84](https://github.com/vellankikoti/kubilitics/commit/f3d5e841c1bee254f99d08f0cc784cc52b0a3bfe))
-- Remove LSRequiresCarbon — launchd POSIX 163 spawn failure on macOS 26 by @vellankikoti ([9f61d21](https://github.com/vellankikoti/kubilitics/commit/9f61d21775f8565c576da24cb6a489f28f34ed55))
-- Correct macOS DMG build — pin macos-15, build .app-only, create DMG ourselves by @vellankikoti ([6aefb6d](https://github.com/vellankikoti/kubilitics/commit/6aefb6d1f8b142ece191edbf37f3b7440f341467))
-- Fix YAML parse error — heredoc Python must be indented in run blocks by @vellankikoti ([f696805](https://github.com/vellankikoti/kubilitics/commit/f69680556cd7faffbd35485e438f10e7ef33dfdb))
-- Remove infoPlistData — not in Tauri CLI 2.10.1 schema by @vellankikoti ([f882dcb](https://github.com/vellankikoti/kubilitics/commit/f882dcb74902e301f230519ea54fb4541e0125e3))
-- Sign DMG with codesign before notarize; use --deep re-sign by @vellankikoti ([c2825dc](https://github.com/vellankikoti/kubilitics/commit/c2825dc19c4d7c83a6c7836808eca6375d106471))
-
-
-### Misc
-
-- Delete dead createActionHandler/routeActionTool/CategoryAction code by @vellankikoti ([47148de](https://github.com/vellankikoti/kubilitics/commit/47148de8c2a50d841f8bbeafcae4397b82c37341))
-- Add tool catalog + desktop launch script by @vellankikoti ([afd2cd4](https://github.com/vellankikoti/kubilitics/commit/afd2cd4f496ecc6b6e7d30652c217d465d6e230e))
-
-
-### Tests
-
-- Add behavior coverage for recommend, cost, narrate, plan tools by @vellankikoti ([92fa72a](https://github.com/vellankikoti/kubilitics/commit/92fa72a0184b0521caf0100d3909e52c66a61366))
-- Add health-analysis tool tests for statefulset/job/cronjob/service/ingress/daemonset/replicaset by @vellankikoti ([a35438b](https://github.com/vellankikoti/kubilitics/commit/a35438b50e592f0ff2cb1338b68931b77fb5c3df))
-- Fix stale blast-radius test — scope inference changed behavior by @vellankikoti ([e4fceb9](https://github.com/vellankikoti/kubilitics/commit/e4fceb9b86743cd50601d96f3444cb99cce1e528))
-
-## [1.2.0-rc.11] - 2026-04-30
-
-
-### Misc
-
-- Systematic cleanup — dead code, redundancy, back-and-forths by @vellankikoti ([5de7ffa](https://github.com/vellankikoti/kubilitics/commit/5de7ffa1e6f594d32e21cacddf106bcb2324ec4e))
-
-## [1.2.0-rc.10] - 2026-04-30
-
-
-### Fixed
-
-- Dynamic brain port — fall back when 8081 is occupied by @vellankikoti ([3e52bc3](https://github.com/vellankikoti/kubilitics/commit/3e52bc37647b8b8e88d2ea27229e63ac36ee0e38))
-
-## [1.2.0-rc.9] - 2026-04-30
-
-
-### Fixed
-
-- Drain stdout/stderr receivers to stop binary garbage in logs by @vellankikoti ([3aaf9ea](https://github.com/vellankikoti/kubilitics/commit/3aaf9ea9f9318d2748f209e483b487d2cca76fd8))
-
-## [1.2.0-rc.8] - 2026-04-29
-
-
-### Fixed
-
-- Add EnforcementPolicy to kubilitics-backend gRPC server by @vellankikoti ([6e7f3b9](https://github.com/vellankikoti/kubilitics/commit/6e7f3b9de514612c49f23c6615a4f6ad6f3acb7f))
-
-## [1.2.0-rc.7] - 2026-04-29
-
-
-### Added
-
-- UseAIReady — single source of truth for AI gating by @vellankikoti ([05f35fc](https://github.com/vellankikoti/kubilitics/commit/05f35fcf29a546052cb008f61f5135de42971276))
-- UseInvalidateAI — awaitable refetch of all AI queries by @vellankikoti ([05ea1d9](https://github.com/vellankikoti/kubilitics/commit/05ea1d9ae3599cd29de3fca935c7668c4348ae7a))
-- UseBrainStatusListener — invalidate on Tauri brain-status events by @vellankikoti ([60b0e94](https://github.com/vellankikoti/kubilitics/commit/60b0e946dd24b1a683b88eee250e1efffa11d492))
-- Mount useBrainStatusListener at App root by @vellankikoti ([fceec48](https://github.com/vellankikoti/kubilitics/commit/fceec48cf91a5169077fa0844b01ffeba2d84568))
-- Check-frontend-discipline scanner — AI single-source rule + rename by @vellankikoti ([1794ccb](https://github.com/vellankikoti/kubilitics/commit/1794ccba3480a53baa7565915c6c2941d9f9fd03))
-- Add Profile struct + uuid/chrono deps by @vellankikoti ([a1ccc31](https://github.com/vellankikoti/kubilitics/commit/a1ccc311237851b3afcb473b6030f8fde3f55e91))
-- Atomic journal load/save with tempfile+rename by @vellankikoti ([41dfe13](https://github.com/vellankikoti/kubilitics/commit/41dfe135107b6f6cfb03dd808ba0893d1500a963))
-- First-run migration from legacy YAML + ghost cleanup by @vellankikoti ([f8f414a](https://github.com/vellankikoti/kubilitics/commit/f8f414aec2168e6be0867d67d252cac9b887b15a))
-- UUID-keyed keychain helpers by @vellankikoti ([4d2a30b](https://github.com/vellankikoti/kubilitics/commit/4d2a30b619c70a4402ad575b55d2b1559d765201))
-- List/save/update/delete Tauri commands with rollback by @vellankikoti ([e497f31](https://github.com/vellankikoti/kubilitics/commit/e497f31e6331164e456f4ceb1299f110690a1e9a))
-- Activate_profile + test_profile via brain hot-wire by @vellankikoti ([2fd3069](https://github.com/vellankikoti/kubilitics/commit/2fd3069adb3c7e15f520782a18239f1d670f85dd))
-- Wire commands + migration into Tauri startup; drop brain config path by @vellankikoti ([86d2863](https://github.com/vellankikoti/kubilitics/commit/86d2863511ec3420624a56e8484b930ccceab78b))
-- Replace /ai/config with /ai/active-profile (delete ghost YAML reader) by @vellankikoti ([0b811bc](https://github.com/vellankikoti/kubilitics/commit/0b811bc76302add3eb05958aaf8131f8465b2aeb))
-- UseAIProfiles hook (list + active via Tauri invoke) by @vellankikoti ([958a825](https://github.com/vellankikoti/kubilitics/commit/958a8259a8dfdd1067c3e8e12f5e832df0ddcca3))
-- UseActiveProfile derived hook by @vellankikoti ([b5996ab](https://github.com/vellankikoti/kubilitics/commit/b5996ab25a0d87c5c70f475a9f04455037d4ce02))
-- Wire AISettingsPage Save/Test/QuickConnect to new Tauri commands by @vellankikoti ([c425935](https://github.com/vellankikoti/kubilitics/commit/c4259356491adb76def9c61a1feeb84094b9ae35))
-- Profile list UI with switch/new/edit/delete actions by @vellankikoti ([24ef8e5](https://github.com/vellankikoti/kubilitics/commit/24ef8e5551048024bdbb5fe2e3d660ef6da09b28))
-- One-time migration toast prompting key re-entry by @vellankikoti ([fdf6c89](https://github.com/vellankikoti/kubilitics/commit/fdf6c89e371acd2536034c6fc7fe864c90e2a5e2))
-- Scanner — block direct invoke('save_profile' | ...) outside helpers by @vellankikoti ([e6814fd](https://github.com/vellankikoti/kubilitics/commit/e6814fdd771d2c798b1d02b710420aa07d654307))
-- LLM-as-translator — render structured tool data, not LLM prose (#96) by @vellankikoti ([8ef8d44](https://github.com/vellankikoti/kubilitics/commit/8ef8d4452eace77afb11afa094a2d8f2f328a761))
-- Rewrite LLM stub for present-tense visibility + no-kubectl-suggestion (#97) by @vellankikoti ([611abe4](https://github.com/vellankikoti/kubilitics/commit/611abe430f129c403bd56f0818c00767fed247f4))
-- Register all 27 inspect_<kind> tools as Deterministic+yaml_block (#98) by @vellankikoti ([bd3e4d4](https://github.com/vellankikoti/kubilitics/commit/bd3e4d442d89e246e77af7d6790eda1ba1c149d3))
-- Wire LLM-backed summary completer with deterministic fallback (#99) by @vellankikoti ([61b566f](https://github.com/vellankikoti/kubilitics/commit/61b566fc70a07d60d2a7d132f8eaba79c296ce4c))
-- LogBlock — line-oriented render type for get_logs (Phase 2 #4) (#101) by @vellankikoti ([22e9eab](https://github.com/vellankikoti/kubilitics/commit/22e9eabb5db9a7e17272e16029a6f8ab5e4fdfde))
-- Per-turn query flow diagram with token counts by @vellankikoti ([45d9feb](https://github.com/vellankikoti/kubilitics/commit/45d9feb71795255021e9613c53ca6d9d0a540d55))
-
-
-### Changed
-
-- UseAIReady reads from useActiveProfile; delete useAIUserConfig + aiConfigStore by @vellankikoti ([2a0f85a](https://github.com/vellankikoti/kubilitics/commit/2a0f85a6261611c7ff14b2d768845a97f168fcbf))
-
-
-### Documentation
-
-- AiConfigStore — header comment forbidding UI gating by @vellankikoti ([4643581](https://github.com/vellankikoti/kubilitics/commit/4643581e0268fe03dc131854c8aec5ebd2ec8b67))
-
-
-### Fixed
-
-- Pass submitted key to post-save Test — stop the misleading 'missing key' error by @vellankikoti ([b031668](https://github.com/vellankikoti/kubilitics/commit/b031668811ee72ff9f6a72533a63c8c88d820fde))
-- Hide Quick Connect once a key is configured by @vellankikoti ([2de78d2](https://github.com/vellankikoti/kubilitics/commit/2de78d2aef84a419460272c9bdf9453201967bf6))
-- Trim API key on save and test — defeat clipboard whitespace by @vellankikoti ([7758280](https://github.com/vellankikoti/kubilitics/commit/77582805cbc03589090b213ad05315c8f2ad1e9c))
-- Restore Quick Connect + warn on key/provider prefix mismatch by @vellankikoti ([f2ab279](https://github.com/vellankikoti/kubilitics/commit/f2ab279ff251c2627d5b823a01999a8f33c7f83d))
-- Non-fatal /models probe in Custom client + 15s timeout by @vellankikoti ([74f2e72](https://github.com/vellankikoti/kubilitics/commit/74f2e724133c5ecf9f1d655f40b3b77b7f08f1c8))
-- Fail loud on port 8190 conflict + dev preflight kill by @vellankikoti ([d2f5aea](https://github.com/vellankikoti/kubilitics/commit/d2f5aeadb33d5e21b592c848b6a74ccdedb1d585))
-- Cross-platform port preflight + Windows-aware PID lookup by @vellankikoti ([0ccaa17](https://github.com/vellankikoti/kubilitics/commit/0ccaa17024d083db6c536dc512a4eb0fcde5b707))
-- Option B — drop Vite proxy, route every fetch via apiUrl() by @vellankikoti ([545f361](https://github.com/vellankikoti/kubilitics/commit/545f361100bcbd5d812984169f984528d6865154))
-- UseAICapabilities — lockstep refetch with useAIStatus by @vellankikoti ([e9017cb](https://github.com/vellankikoti/kubilitics/commit/e9017cb60909d69314195deb781b7da596a08db3))
-- UseAIUserConfig — lockstep refetch with useAIStatus by @vellankikoti ([acd7214](https://github.com/vellankikoti/kubilitics/commit/acd7214e9507cf02726f10213c178c66c3a08e57))
-- Migrate ChatStatusPill + ChatPanel to useAIReady; delete decodeNotReady by @vellankikoti ([807b27d](https://github.com/vellankikoti/kubilitics/commit/807b27d2c2db37087922c496ba484362b56a2644))
-- AISettingsPage.handleSave awaits useInvalidateAI by @vellankikoti ([c341957](https://github.com/vellankikoti/kubilitics/commit/c341957a24f73b1c14fa87b3bfd9e18e87c8065b))
-- Test_llm_connection — fall back to provider-specific env vars by @vellankikoti ([8169158](https://github.com/vellankikoti/kubilitics/commit/8169158aa4caa627de544c7c6e988e6274e56818))
-- UseAIReady — accept empty status.state when capabilities is ready by @vellankikoti ([4d8c7dc](https://github.com/vellankikoti/kubilitics/commit/4d8c7dc039fbc0869c1d36f48f053ffdd2e0b1c4))
-- Delete_profile restores in-memory on disk fail; drop unused BrainHotwire variant by @vellankikoti ([4f7d12f](https://github.com/vellankikoti/kubilitics/commit/4f7d12fc48d38e12c9946e5025b687448010971e))
-- Overlay drawer pattern — main content no longer squeezed when chat opens by @vellankikoti ([ab934ea](https://github.com/vellankikoti/kubilitics/commit/ab934eab735beb7adb85c163237cdcfc8c0cc918))
-- Replace global migration toast with inline banner on AI Settings by @vellankikoti ([656fdc4](https://github.com/vellankikoti/kubilitics/commit/656fdc4ebd42e7dbff53ae502239490364e470a8))
-- Test button uses typed key + tighten 'configured' for hosted custom by @vellankikoti ([3351afe](https://github.com/vellankikoti/kubilitics/commit/3351afe684b2510982b4a1875198f3b7df4f1650))
-- Cold-start hot-wire active profile on Tauri startup by @vellankikoti ([b8661bc](https://github.com/vellankikoti/kubilitics/commit/b8661bcc93d75bc37b47b619317da14ba65bc151))
-- Surface active.last_error as brain_error + lock 4 regression guards by @vellankikoti ([cb1ef57](https://github.com/vellankikoti/kubilitics/commit/cb1ef575bd2df86d90026f48d002ee1c8a857f02))
-- Silence ENHANCE_YOUR_CALM — disable idle pings, add server enforcement policy by @vellankikoti ([8ffe270](https://github.com/vellankikoti/kubilitics/commit/8ffe270c1f9efbd6badee633a0c2d2dc592554d5))
-
-
-### Tests
-
-- Expand hallucination probes 10 → 30 with axis tags (#100) by @vellankikoti ([eda54ca](https://github.com/vellankikoti/kubilitics/commit/eda54ca8ee737210bb97280467c579219095eb85))
-
-## [1.2.0-rc.6] - 2026-04-24
-
-
-### Added
-
-- Real token counts + cost + finish-state in every turn footer by @vellankikoti ([abb10eb](https://github.com/vellankikoti/kubilitics/commit/abb10ebf1c314fe0d0422f6b5d7b4691adf0750a))
-- Add macOS entitlements with keychain-access-groups by @vellankikoti ([6687bcb](https://github.com/vellankikoti/kubilitics/commit/6687bcb8958ba213685c3f55039c5dc93f8aa030))
-- Wire entitlements.plist into tauri.conf macOS bundle by @vellankikoti ([d4b2305](https://github.com/vellankikoti/kubilitics/commit/d4b2305c8ae2891c9a7dbfa4d251f8e17b04b09e))
-- Regression guard for macOS signing config by @vellankikoti ([4c43ba5](https://github.com/vellankikoti/kubilitics/commit/4c43ba5391b75e15d8e2637f231b01f23972ce52))
-
-
-### Documentation
-
-- Add macOS signing + notarization runbook by @vellankikoti ([f77ac3c](https://github.com/vellankikoti/kubilitics/commit/f77ac3c51d6fb5adf90fe932294a7e1a9b01591b))
-- Note macOS signing + notarization in v1.2.0 by @vellankikoti ([15570ce](https://github.com/vellankikoti/kubilitics/commit/15570ce27be8e58309391cb36f41a833fcc4a8be))
-
-
-### Fixed
-
-- Three systemic bugs that made local-dev "AI Unreachable" permanent by @vellankikoti ([4adb49f](https://github.com/vellankikoti/kubilitics/commit/4adb49fe071b30c01871a280585f1b7f5014dbb7))
-- Kill the SECOND keychain probe on AI Settings page load by @vellankikoti ([04f6c21](https://github.com/vellankikoti/kubilitics/commit/04f6c219dccaab76c5d1ecdd556eb23ead148899))
-- Remove keychain migration — no prompts on page open, ever by @vellankikoti ([10e141a](https://github.com/vellankikoti/kubilitics/commit/10e141ad086a33352408c5542ef87931891a1192))
-- Test connection for Ollama hits /api/tags, not /chat/completions by @vellankikoti ([788227d](https://github.com/vellankikoti/kubilitics/commit/788227de61b21a05023df079079cb9b9bafae4d3))
-- Ollama model list is dynamic — fetch from /api/tags, auto-select by @vellankikoti ([d49fa7d](https://github.com/vellankikoti/kubilitics/commit/d49fa7d73e364c5bbe8c90a65cd6e4465b6e437e))
-- Reconcile the "Connected" / "AI Unreachable" paradox by @vellankikoti ([6c9691f](https://github.com/vellankikoti/kubilitics/commit/6c9691fc79eea7cf89ea8678216cafee2849fc93))
-- Never fatal on LLM init failure — hot-wire works even from cold start by @vellankikoti ([af8f2f7](https://github.com/vellankikoti/kubilitics/commit/af8f2f7ac132685a10282130b86374dde636d224))
-- Surface real stream errors instead of masquerading them as 0-token done by @vellankikoti ([6492401](https://github.com/vellankikoti/kubilitics/commit/6492401ff5e68666b0fb36753d39dec8fe59949e))
-- Enable tool router by default for Ollama (small-model prompt overflow fix) by @vellankikoti ([83555c7](https://github.com/vellankikoti/kubilitics/commit/83555c72491d9cf03744d96f714d18b5fc88b30d))
-- Fail-closed notarization — no silent un-notarized ships by @vellankikoti ([1ac6b79](https://github.com/vellankikoti/kubilitics/commit/1ac6b7935de5a7eb97359da84a28d6c60c235cdc))
-- Honest readiness — adapter probe drives ready flag end-to-end by @vellankikoti ([cf3d7a9](https://github.com/vellankikoti/kubilitics/commit/cf3d7a93359f7856a685e28ec633f95ace01325a))
-- Skip beforeBuildCommand in CI — frontend dist is prebuilt by @vellankikoti ([88e3088](https://github.com/vellankikoti/kubilitics/commit/88e3088ebba9809a011a28ce5a46d3f784444933))
-- Portable beforeBuildCommand — extract to bash script by @vellankikoti ([6186cdf](https://github.com/vellankikoti/kubilitics/commit/6186cdfa909cabb8e19135bfde61c383d7346102))
-
-
-### Misc
-
-- Call macOS signing-config guard by @vellankikoti ([821acd8](https://github.com/vellankikoti/kubilitics/commit/821acd8e688ddda63accd0647dcb7949637876f2))
-
-## [1.2.0-rc.4] - 2026-04-24
-
-
-### Fixed
-
-- Dynamic backend port + never piggyback — kills the 1000th-time orphan-UI regression by @vellankikoti ([c9320bb](https://github.com/vellankikoti/kubilitics/commit/c9320bbea3242837aef602624b4674595eea282e))
-
-## [1.2.0-rc.3] - 2026-04-24
-
-
-### Added
-
+- Add AIConfig with defaults (feature-flagged off) by @vellankikoti ([ab7de7c](https://github.com/vellankikoti/kubilitics/commit/ab7de7cd984531fe4dfb7192c41c567948440d46))
+- SidecarStatus, CapabilitiesSnapshot, error sentinels by @vellankikoti ([4d2135f](https://github.com/vellankikoti/kubilitics/commit/4d2135fa42f4981625ebc7d5454434b06bc09345))
+- ActionGate interface + NoOpGate (subproject 3 plugs the real gate) by @vellankikoti ([7ae50ff](https://github.com/vellankikoti/kubilitics/commit/7ae50ff2bd74c9cc2535da75219e9e8336232ae6))
+- Per-spawn ephemeral CA + server + client cert mint by @vellankikoti ([ee09ef1](https://github.com/vellankikoti/kubilitics/commit/ee09ef1892f577a77f27dbe093099b43451ecffc))
+- Goroutine-safe state machine with transition rules by @vellankikoti ([f19674c](https://github.com/vellankikoti/kubilitics/commit/f19674c9a31efc1b1f2bfb3ebcec2c251f77898d))
+- Exponential backoff with restart cap and window reset by @vellankikoti ([ed58e7f](https://github.com/vellankikoti/kubilitics/commit/ed58e7f859a64c13c638c9dba5286a5415c8d7ac))
+- Idle timer with reset and active-stream suppression by @vellankikoti ([a3d10b3](https://github.com/vellankikoti/kubilitics/commit/a3d10b31bc5dce3c61c9d5406185f32ea03ebc88))
+- Spawn sidecar with stdin certs and READY <port> handshake by @vellankikoti ([16e1b8c](https://github.com/vellankikoti/kubilitics/commit/16e1b8cf187f0cba77053bee8cd63e751bccd78d))
+- MTLS dial + grpc-health check + capabilities fetch by @vellankikoti ([95a787b](https://github.com/vellankikoti/kubilitics/commit/95a787b37dfeee4ff828d4a11fe542bbd98c650a))
+- Orchestrator wiring spawn+dial+health+caps+idle+refresh by @vellankikoti ([8d1263d](https://github.com/vellankikoti/kubilitics/commit/8d1263d10c5c8601a9f37ed6fe8bec0deb7abe20))
+- Per-user token-bucket rate limiter by @vellankikoti ([cfc01be](https://github.com/vellankikoti/kubilitics/commit/cfc01be5bbe85c09ddfc61db152cc289f26ea3be))
+- Prometheus collectors for duration, errors, rate drops by @vellankikoti ([7c3c738](https://github.com/vellankikoti/kubilitics/commit/7c3c73825f555228be3cbd1bd4cc72452ccb40cd))
+- Cluster_id enforce + metadata inject + SpawnID guard + rate limit by @vellankikoti ([b4e9586](https://github.com/vellankikoti/kubilitics/commit/b4e958698e3441b1122bb6fc0385e03a6d43e8a2))
+- /api/v1/ai/status + /refresh with feature-flag gating by @vellankikoti ([46d9610](https://github.com/vellankikoti/kubilitics/commit/46d9610882db759c3f4839874a567707c6defc25))
+- /capabilities — read-only default + ?warm + 400 on missing cluster by @vellankikoti ([5034561](https://github.com/vellankikoti/kubilitics/commit/5034561e705c379906d18effe2bea1c29cf29eee))
+- /chat WS upgrade with cluster_id enforce + bidi proto-to-JSON pump by @vellankikoti ([b7e36d2](https://github.com/vellankikoti/kubilitics/commit/b7e36d29d0f834eded5456c33b48e5124df05446))
+- Wire supervisor+proxy+handlers into server (gated on ai.enabled) by @vellankikoti ([68057ac](https://github.com/vellankikoti/kubilitics/commit/68057acd70eb9a8f4dd556400ca94dc9e7f2aaed))
+- Surface ai.* config block (disabled by default) by @vellankikoti ([da97628](https://github.com/vellankikoti/kubilitics/commit/da9762890bb4f4c829d571580489cbe071ede92f))
+- Plumb provider/endpoint/model/apiKeyEnv from cfg.AI through supervisor argv by @vellankikoti ([959d7c6](https://github.com/vellankikoti/kubilitics/commit/959d7c6686122a611d1f4af5f4767552b02845c9))
+- POST /api/v1/ai/sessions for explicit session creation by @vellankikoti ([90f1857](https://github.com/vellankikoti/kubilitics/commit/90f185771d518acb8773e1d18cad474a472d3078))
+- GRPCClient (Chat + AIControl) with bufconn-tested ensureOpen + Send/Capabilities by @vellankikoti ([b4682aa](https://github.com/vellankikoti/kubilitics/commit/b4682aa2b22f77308c763c073f1bd71f2a12758f))
+- HTTPClient.GetStatus for control-plane queries by @vellankikoti ([48f193a](https://github.com/vellankikoti/kubilitics/commit/48f193af2e298b53c1ed679b2eab3b8add7afce2))
+- Wire backend → kubilitics-ai via aiclient (gRPC+HTTP), drop supervisor bootstrap by @vellankikoti ([5ed7ab1](https://github.com/vellankikoti/kubilitics/commit/5ed7ab12d3cae5ae0bf428d4b93997ba62051cdc))
+- Replace supervisor-era ai.* with endpoint/httpEndpoint pattern by @vellankikoti ([7338989](https://github.com/vellankikoti/kubilitics/commit/73389894ff29075be42f422fb18559bccf1fb0aa))
+- ChatStore with transcripts + connection state + applyEvent reducer by @vellankikoti ([41999b9](https://github.com/vellankikoti/kubilitics/commit/41999b9bb518884bd5746fe178eb66bb72b3f656))
+- AiContextStore with implicit/explicit precedence by @vellankikoti ([b1c599c](https://github.com/vellankikoti/kubilitics/commit/b1c599cb0af3cd23fd6a6c98ae27c0cfd1d8eff2))
+- Protocol types + pure eventMapper for frame→Block translation by @vellankikoti ([1dce84c](https://github.com/vellankikoti/kubilitics/commit/1dce84cf162bc1e5424a54eeee74557f1f8730ea))
+- WebSocket adapter with state callbacks + JSON frame parsing by @vellankikoti ([cb4f098](https://github.com/vellankikoti/kubilitics/commit/cb4f09862d9a0964ff0584e5e37a03f2532ac787))
+- UseAIStatus (adaptive polling) + useAICapabilities (warm-aware) by @vellankikoti ([12eecea](https://github.com/vellankikoti/kubilitics/commit/12eecea0dae813b3d4ee4cba8c0dd1bc2167caf4))
+- UseAIContext (page publish) + useChatHotkey (Cmd+I) by @vellankikoti ([e05e448](https://github.com/vellankikoti/kubilitics/commit/e05e448a0cbb347b68987b15a7091d82ee9375ef))
+- UseChatController orchestrator (session/WS/send/cancel/newChat) by @vellankikoti ([263d420](https://github.com/vellankikoti/kubilitics/commit/263d42019aa59839d17b27463be633383d8b29b2))
+- TextBlock (markdown+streaming cursor) + UnknownBlock fallback by @vellankikoti ([dbc35c5](https://github.com/vellankikoti/kubilitics/commit/dbc35c59166a99a298ebfe13eacb34d7bb07a704))
+- Turn / UserMessage / SystemNotice with historical+error states by @vellankikoti ([537e0ce](https://github.com/vellankikoti/kubilitics/commit/537e0ce212b74f933379c703397dd631aab46069))
+- ChatTranscript with react-virtual + auto-scroll-to-bottom by @vellankikoti ([2923454](https://github.com/vellankikoti/kubilitics/commit/29234545c5545626a716c631677b87c5f2f00780))
+- ChatInput with Enter-to-send, Shift+Enter newline, prefill+select, Stop button by @vellankikoti ([c5df2b5](https://github.com/vellankikoti/kubilitics/commit/c5df2b5464d6d72acb58eb64a4cf155dbae69c85))
+- ChatStatusPill + ChatHeader (new chat / copy / close) by @vellankikoti ([1b5fde6](https://github.com/vellankikoti/kubilitics/commit/1b5fde6783bbd1e590bc484939596804524acca8))
+- ChatPanel container with capability gating + session-reset state by @vellankikoti ([6fe1295](https://github.com/vellankikoti/kubilitics/commit/6fe1295635afdc56e8ecc50f4bfd77c6037d29a4))
+- AskAIButton (sets explicit context + prefill + opens panel) by @vellankikoti ([69b5a84](https://github.com/vellankikoti/kubilitics/commit/69b5a84d606db3516b840bb3e64efcb7bf45e179))
+- Wire ChatPanel into AppLayout + Header pill + Cmd+I shortcut by @vellankikoti ([e25650a](https://github.com/vellankikoti/kubilitics/commit/e25650a47ced96de78097c506c5dbd0cef1bca0b))
+- Sidebar 'AI Assistant' entry with status dot by @vellankikoti ([5ddf483](https://github.com/vellankikoti/kubilitics/commit/5ddf48331aa6747d990729c8b38a03538dfbb7e9))
+- Per-row AskAIButton on Pods/Deployments/Nodes/Events lists by @vellankikoti ([2d2524e](https://github.com/vellankikoti/kubilitics/commit/2d2524eb7e609f2e24b6cbc53a86b1ed122becb2))
+- Per-page AskAIButton + useAIContext publish on 6 detail pages by @vellankikoti ([4979e78](https://github.com/vellankikoti/kubilitics/commit/4979e78f6270d4bea8a30bef8e9055fef7bb0cc7))
+- Vendor kubilitics-ai as sub-chart of parent kubilitics chart by @vellankikoti ([3af9495](https://github.com/vellankikoti/kubilitics/commit/3af9495784cd6b3ffad24d1a0f9335543cc4c45c))
+- Terraform + Makefile to provision Ollama bench VM on AWS (g5.xlarge GPU, stop/start lifecycle) by @vellankikoti ([2406f45](https://github.com/vellankikoti/kubilitics/commit/2406f45de24485d4d7d208ff48069ff04c296341))
+- AI provider config UI + validate connection + diagnostics by @vellankikoti ([c8da034](https://github.com/vellankikoti/kubilitics/commit/c8da0341d16021e637b50b98450c17d8bd4e7f70))
+- Real /settings/ai/budget page + chat panel hardening by @vellankikoti ([0885d34](https://github.com/vellankikoti/kubilitics/commit/0885d34b47459673fbe9fb3ffded1bcf7f5125cd))
+- Events serializer emits camelCase + involvedObject shape by @vellankikoti ([4625899](https://github.com/vellankikoti/kubilitics/commit/4625899c7a341d5d307d5eb59a777caad56a59df))
+- /metrics/summary unscoped cluster aggregate by @vellankikoti ([056db89](https://github.com/vellankikoti/kubilitics/commit/056db89bb1d77819dfc81d70ad2933dbcd1e9f55))
+- Ingress /tls-info subresource for cert expiry by @vellankikoti ([629a4c9](https://github.com/vellankikoti/kubilitics/commit/629a4c9df91b32d4fa497481cfd69403b8229ba8))
+- Event bus + wire into setActiveCluster by @vellankikoti ([a8cb4bf](https://github.com/vellankikoti/kubilitics/commit/a8cb4bfef944c4df8e2fa2daea5798071e501c6a))
+- AI Settings keychain round-trip commands by @vellankikoti ([d5dfbb1](https://github.com/vellankikoti/kubilitics/commit/d5dfbb1063a016eba66822778a46500d7e9bbc2d))
+- AiConfigStore round-trips via Tauri keychain by @vellankikoti ([5002169](https://github.com/vellankikoti/kubilitics/commit/50021694f3246d10d954015de00d4c56ddc3b6fd))
+- Subscribe 9 cache stores to cluster-switch event bus by @vellankikoti ([5f6d27a](https://github.com/vellankikoti/kubilitics/commit/5f6d27a95722d30983c40d01277bf9161518687b))
+- WS banner + Tauri reset_budget/get_budget_status commands by @vellankikoti ([bfde4c1](https://github.com/vellankikoti/kubilitics/commit/bfde4c15f97943cce63a3ce3f55954c9d551d561))
+- Phase 6 F.1 + F.2 — brain sidecar bundled + spawned by @vellankikoti ([91b8841](https://github.com/vellankikoti/kubilitics/commit/91b8841441f6715372563abd95a5c23ced7248c3))
+- Phase 3 C.52 — Tool Catalog page by @vellankikoti ([3799e19](https://github.com/vellankikoti/kubilitics/commit/3799e19380bbe41607f0ced3a06dd9a1261134d4))
+- Phase 6 F.4 — signed auto-update via tauri-plugin-updater by @vellankikoti ([7b6d94e](https://github.com/vellankikoti/kubilitics/commit/7b6d94ea7abfbc9dd5b6783a0eda8ab053d26b19))
+- Phase 6 F.9 + F.12 — Homebrew formula + changelog automation by @vellankikoti ([abcd8bd](https://github.com/vellankikoti/kubilitics/commit/abcd8bd4eeb7b5dc7df9df4b219cff5f76b08f31))
+- Paste-any-key always visible, prefix-detected by @vellankikoti ([f4960ea](https://github.com/vellankikoti/kubilitics/commit/f4960ead15b35b2eee8c2595575dfcf9858caf4f))
 - Setup-ollama.sh — one-shot bootstrap for throwaway bench VM by @vellankikoti ([e85008c](https://github.com/vellankikoti/kubilitics/commit/e85008c77a66d68102b3f92fca7909d79154f5c6))
 - Implement KOTG.AI local AI agent — Phase 1 foundation by @claude ([35233be](https://github.com/vellankikoti/kubilitics/commit/35233beb8ff3934e15922eceb5a87cbe65122cb7))
 - Add EC2 development machine setup guide and bootstrap script by @claude ([f019987](https://github.com/vellankikoti/kubilitics/commit/f019987889d8420af3f7c9c3dfec4a6501bd3fad))
@@ -782,10 +529,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Wire session_id + provider through to ConnectedCluster by @vellankikoti ([06004e8](https://github.com/vellankikoti/kubilitics/commit/06004e8aaa6460ec1653011e82d2952ea0d00444))
 - AddClusterDialog — reusable modal extracted from /connect page by @vellankikoti ([82119a3](https://github.com/vellankikoti/kubilitics/commit/82119a3d7bcc7f6bc6fdcc2a4eeacfe470446649))
 - Integrate AddClusterDialog into ClusterPickerPage + WelcomePage by @vellankikoti ([43e8c72](https://github.com/vellankikoti/kubilitics/commit/43e8c722f66a367a4f7c36cfa477ae23d2364e17))
+- Real token counts + cost + finish-state in every turn footer by @vellankikoti ([abb10eb](https://github.com/vellankikoti/kubilitics/commit/abb10ebf1c314fe0d0422f6b5d7b4691adf0750a))
+- Add macOS entitlements with keychain-access-groups by @vellankikoti ([6687bcb](https://github.com/vellankikoti/kubilitics/commit/6687bcb8958ba213685c3f55039c5dc93f8aa030))
+- Wire entitlements.plist into tauri.conf macOS bundle by @vellankikoti ([d4b2305](https://github.com/vellankikoti/kubilitics/commit/d4b2305c8ae2891c9a7dbfa4d251f8e17b04b09e))
+- Regression guard for macOS signing config by @vellankikoti ([4c43ba5](https://github.com/vellankikoti/kubilitics/commit/4c43ba5391b75e15d8e2637f231b01f23972ce52))
+- UseAIReady — single source of truth for AI gating by @vellankikoti ([05f35fc](https://github.com/vellankikoti/kubilitics/commit/05f35fcf29a546052cb008f61f5135de42971276))
+- UseInvalidateAI — awaitable refetch of all AI queries by @vellankikoti ([05ea1d9](https://github.com/vellankikoti/kubilitics/commit/05ea1d9ae3599cd29de3fca935c7668c4348ae7a))
+- UseBrainStatusListener — invalidate on Tauri brain-status events by @vellankikoti ([60b0e94](https://github.com/vellankikoti/kubilitics/commit/60b0e946dd24b1a683b88eee250e1efffa11d492))
+- Mount useBrainStatusListener at App root by @vellankikoti ([fceec48](https://github.com/vellankikoti/kubilitics/commit/fceec48cf91a5169077fa0844b01ffeba2d84568))
+- Check-frontend-discipline scanner — AI single-source rule + rename by @vellankikoti ([1794ccb](https://github.com/vellankikoti/kubilitics/commit/1794ccba3480a53baa7565915c6c2941d9f9fd03))
+- Add Profile struct + uuid/chrono deps by @vellankikoti ([a1ccc31](https://github.com/vellankikoti/kubilitics/commit/a1ccc311237851b3afcb473b6030f8fde3f55e91))
+- Atomic journal load/save with tempfile+rename by @vellankikoti ([41dfe13](https://github.com/vellankikoti/kubilitics/commit/41dfe135107b6f6cfb03dd808ba0893d1500a963))
+- First-run migration from legacy YAML + ghost cleanup by @vellankikoti ([f8f414a](https://github.com/vellankikoti/kubilitics/commit/f8f414aec2168e6be0867d67d252cac9b887b15a))
+- UUID-keyed keychain helpers by @vellankikoti ([4d2a30b](https://github.com/vellankikoti/kubilitics/commit/4d2a30b619c70a4402ad575b55d2b1559d765201))
+- List/save/update/delete Tauri commands with rollback by @vellankikoti ([e497f31](https://github.com/vellankikoti/kubilitics/commit/e497f31e6331164e456f4ceb1299f110690a1e9a))
+- Activate_profile + test_profile via brain hot-wire by @vellankikoti ([2fd3069](https://github.com/vellankikoti/kubilitics/commit/2fd3069adb3c7e15f520782a18239f1d670f85dd))
+- Wire commands + migration into Tauri startup; drop brain config path by @vellankikoti ([86d2863](https://github.com/vellankikoti/kubilitics/commit/86d2863511ec3420624a56e8484b930ccceab78b))
+- Replace /ai/config with /ai/active-profile (delete ghost YAML reader) by @vellankikoti ([0b811bc](https://github.com/vellankikoti/kubilitics/commit/0b811bc76302add3eb05958aaf8131f8465b2aeb))
+- UseAIProfiles hook (list + active via Tauri invoke) by @vellankikoti ([958a825](https://github.com/vellankikoti/kubilitics/commit/958a8259a8dfdd1067c3e8e12f5e832df0ddcca3))
+- UseActiveProfile derived hook by @vellankikoti ([b5996ab](https://github.com/vellankikoti/kubilitics/commit/b5996ab25a0d87c5c70f475a9f04455037d4ce02))
+- Wire AISettingsPage Save/Test/QuickConnect to new Tauri commands by @vellankikoti ([c425935](https://github.com/vellankikoti/kubilitics/commit/c4259356491adb76def9c61a1feeb84094b9ae35))
+- Profile list UI with switch/new/edit/delete actions by @vellankikoti ([24ef8e5](https://github.com/vellankikoti/kubilitics/commit/24ef8e5551048024bdbb5fe2e3d660ef6da09b28))
+- One-time migration toast prompting key re-entry by @vellankikoti ([fdf6c89](https://github.com/vellankikoti/kubilitics/commit/fdf6c89e371acd2536034c6fc7fe864c90e2a5e2))
+- Scanner — block direct invoke('save_profile' | ...) outside helpers by @vellankikoti ([e6814fd](https://github.com/vellankikoti/kubilitics/commit/e6814fdd771d2c798b1d02b710420aa07d654307))
+- LLM-as-translator — render structured tool data, not LLM prose (#96) by @vellankikoti ([8ef8d44](https://github.com/vellankikoti/kubilitics/commit/8ef8d4452eace77afb11afa094a2d8f2f328a761))
+- Rewrite LLM stub for present-tense visibility + no-kubectl-suggestion (#97) by @vellankikoti ([611abe4](https://github.com/vellankikoti/kubilitics/commit/611abe430f129c403bd56f0818c00767fed247f4))
+- Register all 27 inspect_<kind> tools as Deterministic+yaml_block (#98) by @vellankikoti ([bd3e4d4](https://github.com/vellankikoti/kubilitics/commit/bd3e4d442d89e246e77af7d6790eda1ba1c149d3))
+- Wire LLM-backed summary completer with deterministic fallback (#99) by @vellankikoti ([61b566f](https://github.com/vellankikoti/kubilitics/commit/61b566fc70a07d60d2a7d132f8eaba79c296ce4c))
+- LogBlock — line-oriented render type for get_logs (Phase 2 #4) (#101) by @vellankikoti ([22e9eab](https://github.com/vellankikoti/kubilitics/commit/22e9eabb5db9a7e17272e16029a6f8ab5e4fdfde))
+- Per-turn query flow diagram with token counts by @vellankikoti ([45d9feb](https://github.com/vellankikoti/kubilitics/commit/45d9feb71795255021e9613c53ca6d9d0a540d55))
+- Add OTel spans to AI execution paths by @vellankikoti ([7cf9edb](https://github.com/vellankikoti/kubilitics/commit/7cf9edb7aa48bac1620d7d7b4c7a83e5451af49c))
+- PostgreSQL + Redis config plumbing and schema verification by @vellankikoti ([d83cabc](https://github.com/vellankikoti/kubilitics/commit/d83cabc51e84874a7416f3de39c8a534d19bdbf1))
+- Execution plane classification — thinking vs execution metrics by @vellankikoti ([94a5daf](https://github.com/vellankikoti/kubilitics/commit/94a5daf686d8f080b1bf80965fea86bd1e6b4851))
+- Token counts + deployment health status in AI responses by @vellankikoti ([6e113af](https://github.com/vellankikoti/kubilitics/commit/6e113af8fdec5bf212e2f3252c43626471d82424))
+- Persist past sessions — History dropdown in ChatHeader by @vellankikoti ([4b6aa0e](https://github.com/vellankikoti/kubilitics/commit/4b6aa0e5ac39edaacaf7f029edd13f0348ffef7c))
+- Headlamp-style AddClusterDialog — detected contexts as primary path by @vellankikoti ([5fe69d4](https://github.com/vellankikoti/kubilitics/commit/5fe69d47f0c8f95cb9114f1721cdf7549830a839))
+- Two-pane cluster onboarding — list left, add-cluster right by @vellankikoti ([db6835b](https://github.com/vellankikoti/kubilitics/commit/db6835bf14ffaf5c82c588c83812666f2561a717))
+- Auto-hotwire active LLM profile on brain start by @vellankikoti ([7b16403](https://github.com/vellankikoti/kubilitics/commit/7b164039e1afce388f0e425e2994ccc7775f90fd))
+- Prominent API key error banner above input by @vellankikoti ([4731ceb](https://github.com/vellankikoti/kubilitics/commit/4731cebdd2014afa1192e7797a0ee96d5db833ac))
 
 
 ### Changed
 
+- Drive from aiclient (gRPC + HTTP) instead of supervisor by @vellankikoti ([18043ff](https://github.com/vellankikoti/kubilitics/commit/18043ffdf806d76597d6a51c71466059351358cd))
+- Drive WS chat pump + endpoints from aiclient via proxy by @vellankikoti ([e75c0b8](https://github.com/vellankikoti/kubilitics/commit/e75c0b83df33415b05ad9c8e01345713ee0cde8a))
+- Keyring crate for cross-platform keychain (Option A) by @vellankikoti ([39786e1](https://github.com/vellankikoti/kubilitics/commit/39786e1435e47084bd4b276a29027b9ffe70e65d))
+- Scope debounce state to controller instance by @vellankikoti ([511e185](https://github.com/vellankikoti/kubilitics/commit/511e18566dcbd80d100ae96cb14121f8937b3340))
 - Name threshold constants + wire ScoreEvent into RankCluster by @vellankikoti ([d282837](https://github.com/vellankikoti/kubilitics/commit/d282837597a51aaf09cb88b5f66239ecb910815a))
 - Per-filter tests + harden image_pull/unhealthy predicates by @vellankikoti ([aace2ca](https://github.com/vellankikoti/kubilitics/commit/aace2ca5b64c5c4366ad045619a424c93f5294b5))
 - Extract shared types to break import cycle by @vellankikoti ([a5e0122](https://github.com/vellankikoti/kubilitics/commit/a5e0122ea62d900362ea5f34f22820f20cd58c60))
@@ -804,156 +593,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrate cluster readers to clusterPresenceStore by @vellankikoti ([b3c4d00](https://github.com/vellankikoti/kubilitics/commit/b3c4d00f33d54343123d082d7df0edc6c243df80))
 - Delete /connect page + FlagGatedRoute + reroute CTAs by @vellankikoti ([0e21dd5](https://github.com/vellankikoti/kubilitics/commit/0e21dd59d5b71ed0010ff57d2387be3bec499054))
 - Complete sweep + delete legacy stores/pages by @vellankikoti ([66c0e61](https://github.com/vellankikoti/kubilitics/commit/66c0e615406d28ce223d34339f433a2b70419175))
-
-
-### Documentation
-
-- Open-core tiers + 1.2.0 roadmap drafts (#91) by @vellankikoti ([4dce8a1](https://github.com/vellankikoti/kubilitics/commit/4dce8a14b5cb8f35585e0da374cfbcd7170ce8c1))
-- UI smoke harness as migration-phase gate by @vellankikoti ([879b6db](https://github.com/vellankikoti/kubilitics/commit/879b6db87a7773ef27d3ab5c53ac0891009f9bb9))
-- Comprehensive research-validated architecture update (v2.0) by @claude ([b328c7e](https://github.com/vellankikoti/kubilitics/commit/b328c7ec2aacd14a6d4c338b3aae89c6e677ae54))
-- Chat-quality bench — 250 prompts, systematic-quality validation by @vellankikoti ([df97a9a](https://github.com/vellankikoti/kubilitics/commit/df97a9a66245c1a49329e341530eb14fa79406ed))
-- Attach bench log artifact by @vellankikoti ([510dd35](https://github.com/vellankikoti/kubilitics/commit/510dd3574069158d6afc0950385660057d170be0))
-- Rate-limit runbook by @vellankikoti ([f972d3c](https://github.com/vellankikoti/kubilitics/commit/f972d3c1b209b41678f8ae3f10d6b95856db0806))
-- 2026-04-22 Together.ai iteration traces + scenarios-100 suite by @vellankikoti ([d7853c6](https://github.com/vellankikoti/kubilitics/commit/d7853c6378e146054b934b21d132f150a1d49b7a))
-- Phase 3 C.51 — plain-English for all 183 tools by @vellankikoti ([556637e](https://github.com/vellankikoti/kubilitics/commit/556637e9f0dfc6e0c0dcf704e5cbbcb24f88e372))
-- Week 1 — complete inspect surface + retire 42 observe_* by @vellankikoti ([de514bf](https://github.com/vellankikoti/kubilitics/commit/de514bfd790714ac4e7b7840132c43a8dedb01c4))
-- Correct retirement count 42 → 25 with exact name lists by @vellankikoti ([965cfa5](https://github.com/vellankikoti/kubilitics/commit/965cfa55dcbba12d19b06ee01e3485246cb4067b))
-- Refresh onboarding docs for auto-discover flow by @vellankikoti ([809a28f](https://github.com/vellankikoti/kubilitics/commit/809a28f1e12379018ad8769f7c727ce3cb97ac38))
-
-
-### Fixed
-
-- Soft-fail cosmetic aux workflows by @vellankikoti ([3aad41f](https://github.com/vellankikoti/kubilitics/commit/3aad41f4072fb03b90f2c8617f7b0f5f55ebf735))
-- Adopt self-pull Pattern E for tap sync (#88) by @vellankikoti ([bf2293f](https://github.com/vellankikoti/kubilitics/commit/bf2293f3b8a26373caaf959e55ce11cecd10b992))
-- Consolidate chart publishing to signed OCI on ghcr.io (#90) by @vellankikoti ([f36e1c0](https://github.com/vellankikoti/kubilitics/commit/f36e1c06ee24e814fa346b58f5a9683c2027f6b1))
-- Surface helm push errors in workflow log (#92) by @vellankikoti ([44373c2](https://github.com/vellankikoti/kubilitics/commit/44373c21f2995e73dcc49a8adeab70119ce3c563))
-- Use kotg-schema chat.proto + AIControl as the contract by @vellankikoti ([43ab63c](https://github.com/vellankikoti/kubilitics/commit/43ab63c0243b7339c2a5e7193644b73dc1f2b4ec))
-- Honor -config flag and fail loud on misconfigured LLM by @vellankikoti ([671d0ab](https://github.com/vellankikoti/kubilitics/commit/671d0ab77ff9d9e752c39731c4fbe53fe5c75c7b))
-- Standardize backend HTTP port to 8190 (was stale 819) by @vellankikoti ([745ebc3](https://github.com/vellankikoti/kubilitics/commit/745ebc35d21c1e887447f5628f4c1ab3037c6aae))
-- Accept JSON array shape from backend /events endpoint by @vellankikoti ([ac3907a](https://github.com/vellankikoti/kubilitics/commit/ac3907ac2d252e854cfcfea955040b5487e1dda5))
-- Inject focus_cluster_id into LLM system prompt + tool args by @vellankikoti ([acc9c2a](https://github.com/vellankikoti/kubilitics/commit/acc9c2abc8c08e98b3176acc58bb7d5afa919096))
-- Honor session focus_cluster_id, drop first-cluster fallback by @vellankikoti ([6e071b0](https://github.com/vellankikoti/kubilitics/commit/6e071b0a7131538d112afdf16d486d91088602a4))
-- Teach LLM that list_resources handles namespaces by @vellankikoti ([53836e3](https://github.com/vellankikoti/kubilitics/commit/53836e3caa8eae1529bd033460cbebd85bf928c5))
-- Summarize large list payloads so gpt-4o-mini can answer by @vellankikoti ([aac35fa](https://github.com/vellankikoti/kubilitics/commit/aac35fabf7322c701cbe0684d9afd58a8f444c23))
-- Belt-and-braces string truncation on tool output by @vellankikoti ([10b91f3](https://github.com/vellankikoti/kubilitics/commit/10b91f3f1ce69093de8b4829222c59704ac2ed73))
-- MaxTurns 10 -> 20 with KOTG_AGENT_MAX_TURNS override by @vellankikoti ([4da1197](https://github.com/vellankikoti/kubilitics/commit/4da11972cf35cc44f41afc7c22edb450d3d2c46e))
-- Retry on 429 with hint-aware backoff by @vellankikoti ([3145f8e](https://github.com/vellankikoti/kubilitics/commit/3145f8e05b53909a2a559b29306f008445ddb123))
-- Small-VM root disk 8GB -> 30GB by @vellankikoti ([43b7332](https://github.com/vellankikoti/kubilitics/commit/43b733201e1633cd4b9fef1693bf4f18362d0625))
-- Stream=false must be explicit; accept object OR string tool args by @vellankikoti ([531e847](https://github.com/vellankikoti/kubilitics/commit/531e847655223901f59057c5e66b50a579a6f15c))
-- Honest headline + INCOMPLETE badges + real latencies by @vellankikoti ([6bd3896](https://github.com/vellankikoti/kubilitics/commit/6bd38963478c94d0d5f50b46e2464dc8709b4325))
-- Use plan-canonical plain-english seed names (20/20 match taxonomy) by @vellankikoti ([755b4e1](https://github.com/vellankikoti/kubilitics/commit/755b4e16280082c8ef7301a309c24bb83a68309b))
-- Recover from json.Marshal panic in compactArgs by @vellankikoti ([7ad5a6f](https://github.com/vellankikoti/kubilitics/commit/7ad5a6f01a7b052345a999d2b18d460f0a1735a7))
-- Retire 3 duplicate/loop-trap tools from MCP taxonomy by @vellankikoti ([e1d0a3e](https://github.com/vellankikoti/kubilitics/commit/e1d0a3e36305574f12520bec5e67820919d6b51e))
-- Retire 4 legacy RBAC event observers superseded by who_can_do by @vellankikoti ([d9484fb](https://github.com/vellankikoti/kubilitics/commit/d9484fb89f183ae1e5d3b3b213def79d207cdadf))
-- Read rollout changeCause camelCase by @vellankikoti ([1abfd70](https://github.com/vellankikoti/kubilitics/commit/1abfd70a6beae5f457d61d2ebf814cca3103dc91))
-- Honor ctx cancellation during retry backoff by @vellankikoti ([331e1c6](https://github.com/vellankikoti/kubilitics/commit/331e1c6516c2cfcde2b7981fcedf713f83c515cd))
-- DeriveSessionID rejects empty cluster_id by @vellankikoti ([46e28ad](https://github.com/vellankikoti/kubilitics/commit/46e28ad22aa6ce57a34dcd2efc52cfa84964c01b))
-- Dispatch triage_cluster / list_problems / search_logs by @vellankikoti ([26fca36](https://github.com/vellankikoti/kubilitics/commit/26fca3621e98c4bd30afd1033f817f8de191089d))
-- Isolated brain ports (:50071/:28081) to preserve desktop backend by @vellankikoti ([db779b1](https://github.com/vellankikoti/kubilitics/commit/db779b10dacef71e20d506be6e0e6a2992de52eb))
-- Passthrough Flusher on response recorder (SSE fix) by @vellankikoti ([e8a234b](https://github.com/vellankikoti/kubilitics/commit/e8a234bda2c1629a975dd8a4bd4aecb7101840c2))
-- PresenceEntryPoint waits for presence snapshot before redirecting by @vellankikoti ([1d15253](https://github.com/vellankikoti/kubilitics/commit/1d15253f994c2360c8bb50d059ece5b94ab70a44))
-- Stop the loading-spinner-forever on stale backend by @vellankikoti ([3bb2a9f](https://github.com/vellankikoti/kubilitics/commit/3bb2a9f1b646d8bd28f191392c881d5083342039))
-- Normalize backend wire-shape server_url \u2192 serverUrl by @vellankikoti ([c948f66](https://github.com/vellankikoti/kubilitics/commit/c948f66f4068879b50d2bdf5613c44f080879c5b))
-- Auto-register kubeconfig clusters on click by @vellankikoti ([9ba1bdb](https://github.com/vellankikoti/kubilitics/commit/9ba1bdb0ab486d9c2788d3b642f510013912e31c))
-- Pass real kubeconfig_path when auto-registering by @vellankikoti ([d010d93](https://github.com/vellankikoti/kubilitics/commit/d010d93f3dad4946a4b2a70b8f8e936badddbc6f))
-- Working end-to-end click-to-register flow by @vellankikoti ([47a4f82](https://github.com/vellankikoti/kubilitics/commit/47a4f82fcb7c8795c68239b3cb876674f2a4cc56))
-- Registered[] populates end-to-end — dedup merge + refresh on mutation by @vellankikoti ([be554ae](https://github.com/vellankikoti/kubilitics/commit/be554ae90d60966950e0586365f828a6e05ce05e))
-- Page-inner truly responsive \u2014 kill the max-width cap by @vellankikoti ([a145dce](https://github.com/vellankikoti/kubilitics/commit/a145dce09e94ef7e2f95ff4a74a42c1c3eece469))
-- Sidebar 0s + AI settings crash (permanent, tests locked) by @vellankikoti ([c5f7911](https://github.com/vellankikoti/kubilitics/commit/c5f79116f052f8ac977b09463ca391fc3450d580))
-- ChatStore UnknownBlock test uses a genuinely unknown frame type by @vellankikoti ([0c0c5ec](https://github.com/vellankikoti/kubilitics/commit/0c0c5ecd6133aea59589af5ad98e4e4669fd1de5))
-- Sweep all '&& backendBaseUrl' gates — '' means same-origin by @vellankikoti ([b2cb12e](https://github.com/vellankikoti/kubilitics/commit/b2cb12ed24840052ca6542bea9f08f90e6f89e2a))
-- .gitignore was hiding brain source — release workflow could never build by @vellankikoti ([aac8065](https://github.com/vellankikoti/kubilitics/commit/aac80652dec74a9a410e4e8f0a808a93fb517f21))
-- Populate go.sum /go.mod hashes for standalone (GOWORK=off) builds by @vellankikoti ([33f2e26](https://github.com/vellankikoti/kubilitics/commit/33f2e26fac1d40e3104ed0950be73a0a39483321))
-
-
-### Misc
-
-- Regenerate for v1.1.0 (#89) by @github-actions[bot] ([870393c](https://github.com/vellankikoti/kubilitics/commit/870393c2839c19081c1f4683d4263f17e46a9977))
-- Rename module path to github.com/vellankikoti/kotg.ai/kubilitics-ai by @vellankikoti ([576bd72](https://github.com/vellankikoti/kubilitics/commit/576bd7224320c3eb9c6f7f7c45b9c9884a37ac22))
-- Include earlier systematic-quality plan + count-tools diagnostic by @vellankikoti ([3ae846b](https://github.com/vellankikoti/kubilitics/commit/3ae846bcb5b8ec850cd59a088938e9ce024b4b13))
-- Delete legacy k8s/cluster_discovery.go shim by @vellankikoti ([95ba462](https://github.com/vellankikoti/kubilitics/commit/95ba4626875f53ae0dc2b13573de7df2e9da3556))
-
-
-### Tests
-
-- Pre-migration UI smoke — 8 PASS, 1 PARTIAL, 1 known-FAIL by @vellankikoti ([8f00de8](https://github.com/vellankikoti/kubilitics/commit/8f00de8dcddf92403ef0336d1dd01ce5bcaedb45))
-- Lock guardrails against sensitive K8s data leaks by @vellankikoti ([2d326ec](https://github.com/vellankikoti/kubilitics/commit/2d326ec6d62bf9978e33b00746e60f141374a881))
-- Stabilize pre-1.1.0 flakes on CI by @vellankikoti ([ffb28d1](https://github.com/vellankikoti/kubilitics/commit/ffb28d147b51535b3556231e2ad8fc8430b1370a))
-- Retarget tests to Week-1 composites after observe_* retirement by @vellankikoti ([bf0155d](https://github.com/vellankikoti/kubilitics/commit/bf0155d409b1584e2ea9f07d6619e8b93e6458ad))
-- Assert switch-cluster navigates per FEATURE_PRESENCE_V2 by @vellankikoti ([dec0fcb](https://github.com/vellankikoti/kubilitics/commit/dec0fcb23b2f796ac7c864793096d0f61dff25d9))
-
-## [1.1.0-rc.1] - 2026-04-23
-
-
-### Added
-
-- Add AIConfig with defaults (feature-flagged off) by @vellankikoti ([ab7de7c](https://github.com/vellankikoti/kubilitics/commit/ab7de7cd984531fe4dfb7192c41c567948440d46))
-- SidecarStatus, CapabilitiesSnapshot, error sentinels by @vellankikoti ([4d2135f](https://github.com/vellankikoti/kubilitics/commit/4d2135fa42f4981625ebc7d5454434b06bc09345))
-- ActionGate interface + NoOpGate (subproject 3 plugs the real gate) by @vellankikoti ([7ae50ff](https://github.com/vellankikoti/kubilitics/commit/7ae50ff2bd74c9cc2535da75219e9e8336232ae6))
-- Per-spawn ephemeral CA + server + client cert mint by @vellankikoti ([ee09ef1](https://github.com/vellankikoti/kubilitics/commit/ee09ef1892f577a77f27dbe093099b43451ecffc))
-- Goroutine-safe state machine with transition rules by @vellankikoti ([f19674c](https://github.com/vellankikoti/kubilitics/commit/f19674c9a31efc1b1f2bfb3ebcec2c251f77898d))
-- Exponential backoff with restart cap and window reset by @vellankikoti ([ed58e7f](https://github.com/vellankikoti/kubilitics/commit/ed58e7f859a64c13c638c9dba5286a5415c8d7ac))
-- Idle timer with reset and active-stream suppression by @vellankikoti ([a3d10b3](https://github.com/vellankikoti/kubilitics/commit/a3d10b31bc5dce3c61c9d5406185f32ea03ebc88))
-- Spawn sidecar with stdin certs and READY <port> handshake by @vellankikoti ([16e1b8c](https://github.com/vellankikoti/kubilitics/commit/16e1b8cf187f0cba77053bee8cd63e751bccd78d))
-- MTLS dial + grpc-health check + capabilities fetch by @vellankikoti ([95a787b](https://github.com/vellankikoti/kubilitics/commit/95a787b37dfeee4ff828d4a11fe542bbd98c650a))
-- Orchestrator wiring spawn+dial+health+caps+idle+refresh by @vellankikoti ([8d1263d](https://github.com/vellankikoti/kubilitics/commit/8d1263d10c5c8601a9f37ed6fe8bec0deb7abe20))
-- Per-user token-bucket rate limiter by @vellankikoti ([cfc01be](https://github.com/vellankikoti/kubilitics/commit/cfc01be5bbe85c09ddfc61db152cc289f26ea3be))
-- Prometheus collectors for duration, errors, rate drops by @vellankikoti ([7c3c738](https://github.com/vellankikoti/kubilitics/commit/7c3c73825f555228be3cbd1bd4cc72452ccb40cd))
-- Cluster_id enforce + metadata inject + SpawnID guard + rate limit by @vellankikoti ([b4e9586](https://github.com/vellankikoti/kubilitics/commit/b4e958698e3441b1122bb6fc0385e03a6d43e8a2))
-- /api/v1/ai/status + /refresh with feature-flag gating by @vellankikoti ([46d9610](https://github.com/vellankikoti/kubilitics/commit/46d9610882db759c3f4839874a567707c6defc25))
-- /capabilities — read-only default + ?warm + 400 on missing cluster by @vellankikoti ([5034561](https://github.com/vellankikoti/kubilitics/commit/5034561e705c379906d18effe2bea1c29cf29eee))
-- /chat WS upgrade with cluster_id enforce + bidi proto-to-JSON pump by @vellankikoti ([b7e36d2](https://github.com/vellankikoti/kubilitics/commit/b7e36d29d0f834eded5456c33b48e5124df05446))
-- Wire supervisor+proxy+handlers into server (gated on ai.enabled) by @vellankikoti ([68057ac](https://github.com/vellankikoti/kubilitics/commit/68057acd70eb9a8f4dd556400ca94dc9e7f2aaed))
-- Surface ai.* config block (disabled by default) by @vellankikoti ([da97628](https://github.com/vellankikoti/kubilitics/commit/da9762890bb4f4c829d571580489cbe071ede92f))
-- Plumb provider/endpoint/model/apiKeyEnv from cfg.AI through supervisor argv by @vellankikoti ([959d7c6](https://github.com/vellankikoti/kubilitics/commit/959d7c6686122a611d1f4af5f4767552b02845c9))
-- POST /api/v1/ai/sessions for explicit session creation by @vellankikoti ([90f1857](https://github.com/vellankikoti/kubilitics/commit/90f185771d518acb8773e1d18cad474a472d3078))
-- GRPCClient (Chat + AIControl) with bufconn-tested ensureOpen + Send/Capabilities by @vellankikoti ([b4682aa](https://github.com/vellankikoti/kubilitics/commit/b4682aa2b22f77308c763c073f1bd71f2a12758f))
-- HTTPClient.GetStatus for control-plane queries by @vellankikoti ([48f193a](https://github.com/vellankikoti/kubilitics/commit/48f193af2e298b53c1ed679b2eab3b8add7afce2))
-- Wire backend → kubilitics-ai via aiclient (gRPC+HTTP), drop supervisor bootstrap by @vellankikoti ([5ed7ab1](https://github.com/vellankikoti/kubilitics/commit/5ed7ab12d3cae5ae0bf428d4b93997ba62051cdc))
-- Replace supervisor-era ai.* with endpoint/httpEndpoint pattern by @vellankikoti ([7338989](https://github.com/vellankikoti/kubilitics/commit/73389894ff29075be42f422fb18559bccf1fb0aa))
-- ChatStore with transcripts + connection state + applyEvent reducer by @vellankikoti ([41999b9](https://github.com/vellankikoti/kubilitics/commit/41999b9bb518884bd5746fe178eb66bb72b3f656))
-- AiContextStore with implicit/explicit precedence by @vellankikoti ([b1c599c](https://github.com/vellankikoti/kubilitics/commit/b1c599cb0af3cd23fd6a6c98ae27c0cfd1d8eff2))
-- Protocol types + pure eventMapper for frame→Block translation by @vellankikoti ([1dce84c](https://github.com/vellankikoti/kubilitics/commit/1dce84cf162bc1e5424a54eeee74557f1f8730ea))
-- WebSocket adapter with state callbacks + JSON frame parsing by @vellankikoti ([cb4f098](https://github.com/vellankikoti/kubilitics/commit/cb4f09862d9a0964ff0584e5e37a03f2532ac787))
-- UseAIStatus (adaptive polling) + useAICapabilities (warm-aware) by @vellankikoti ([12eecea](https://github.com/vellankikoti/kubilitics/commit/12eecea0dae813b3d4ee4cba8c0dd1bc2167caf4))
-- UseAIContext (page publish) + useChatHotkey (Cmd+I) by @vellankikoti ([e05e448](https://github.com/vellankikoti/kubilitics/commit/e05e448a0cbb347b68987b15a7091d82ee9375ef))
-- UseChatController orchestrator (session/WS/send/cancel/newChat) by @vellankikoti ([263d420](https://github.com/vellankikoti/kubilitics/commit/263d42019aa59839d17b27463be633383d8b29b2))
-- TextBlock (markdown+streaming cursor) + UnknownBlock fallback by @vellankikoti ([dbc35c5](https://github.com/vellankikoti/kubilitics/commit/dbc35c59166a99a298ebfe13eacb34d7bb07a704))
-- Turn / UserMessage / SystemNotice with historical+error states by @vellankikoti ([537e0ce](https://github.com/vellankikoti/kubilitics/commit/537e0ce212b74f933379c703397dd631aab46069))
-- ChatTranscript with react-virtual + auto-scroll-to-bottom by @vellankikoti ([2923454](https://github.com/vellankikoti/kubilitics/commit/29234545c5545626a716c631677b87c5f2f00780))
-- ChatInput with Enter-to-send, Shift+Enter newline, prefill+select, Stop button by @vellankikoti ([c5df2b5](https://github.com/vellankikoti/kubilitics/commit/c5df2b5464d6d72acb58eb64a4cf155dbae69c85))
-- ChatStatusPill + ChatHeader (new chat / copy / close) by @vellankikoti ([1b5fde6](https://github.com/vellankikoti/kubilitics/commit/1b5fde6783bbd1e590bc484939596804524acca8))
-- ChatPanel container with capability gating + session-reset state by @vellankikoti ([6fe1295](https://github.com/vellankikoti/kubilitics/commit/6fe1295635afdc56e8ecc50f4bfd77c6037d29a4))
-- AskAIButton (sets explicit context + prefill + opens panel) by @vellankikoti ([69b5a84](https://github.com/vellankikoti/kubilitics/commit/69b5a84d606db3516b840bb3e64efcb7bf45e179))
-- Wire ChatPanel into AppLayout + Header pill + Cmd+I shortcut by @vellankikoti ([e25650a](https://github.com/vellankikoti/kubilitics/commit/e25650a47ced96de78097c506c5dbd0cef1bca0b))
-- Sidebar 'AI Assistant' entry with status dot by @vellankikoti ([5ddf483](https://github.com/vellankikoti/kubilitics/commit/5ddf48331aa6747d990729c8b38a03538dfbb7e9))
-- Per-row AskAIButton on Pods/Deployments/Nodes/Events lists by @vellankikoti ([2d2524e](https://github.com/vellankikoti/kubilitics/commit/2d2524eb7e609f2e24b6cbc53a86b1ed122becb2))
-- Per-page AskAIButton + useAIContext publish on 6 detail pages by @vellankikoti ([4979e78](https://github.com/vellankikoti/kubilitics/commit/4979e78f6270d4bea8a30bef8e9055fef7bb0cc7))
-- Vendor kubilitics-ai as sub-chart of parent kubilitics chart by @vellankikoti ([3af9495](https://github.com/vellankikoti/kubilitics/commit/3af9495784cd6b3ffad24d1a0f9335543cc4c45c))
-- Terraform + Makefile to provision Ollama bench VM on AWS (g5.xlarge GPU, stop/start lifecycle) by @vellankikoti ([2406f45](https://github.com/vellankikoti/kubilitics/commit/2406f45de24485d4d7d208ff48069ff04c296341))
-- AI provider config UI + validate connection + diagnostics by @vellankikoti ([c8da034](https://github.com/vellankikoti/kubilitics/commit/c8da0341d16021e637b50b98450c17d8bd4e7f70))
-- Real /settings/ai/budget page + chat panel hardening by @vellankikoti ([0885d34](https://github.com/vellankikoti/kubilitics/commit/0885d34b47459673fbe9fb3ffded1bcf7f5125cd))
-- Events serializer emits camelCase + involvedObject shape by @vellankikoti ([4625899](https://github.com/vellankikoti/kubilitics/commit/4625899c7a341d5d307d5eb59a777caad56a59df))
-- /metrics/summary unscoped cluster aggregate by @vellankikoti ([056db89](https://github.com/vellankikoti/kubilitics/commit/056db89bb1d77819dfc81d70ad2933dbcd1e9f55))
-- Ingress /tls-info subresource for cert expiry by @vellankikoti ([629a4c9](https://github.com/vellankikoti/kubilitics/commit/629a4c9df91b32d4fa497481cfd69403b8229ba8))
-- Event bus + wire into setActiveCluster by @vellankikoti ([a8cb4bf](https://github.com/vellankikoti/kubilitics/commit/a8cb4bfef944c4df8e2fa2daea5798071e501c6a))
-- AI Settings keychain round-trip commands by @vellankikoti ([d5dfbb1](https://github.com/vellankikoti/kubilitics/commit/d5dfbb1063a016eba66822778a46500d7e9bbc2d))
-- AiConfigStore round-trips via Tauri keychain by @vellankikoti ([5002169](https://github.com/vellankikoti/kubilitics/commit/50021694f3246d10d954015de00d4c56ddc3b6fd))
-- Subscribe 9 cache stores to cluster-switch event bus by @vellankikoti ([5f6d27a](https://github.com/vellankikoti/kubilitics/commit/5f6d27a95722d30983c40d01277bf9161518687b))
-- WS banner + Tauri reset_budget/get_budget_status commands by @vellankikoti ([bfde4c1](https://github.com/vellankikoti/kubilitics/commit/bfde4c15f97943cce63a3ce3f55954c9d551d561))
-- Phase 6 F.1 + F.2 — brain sidecar bundled + spawned by @vellankikoti ([91b8841](https://github.com/vellankikoti/kubilitics/commit/91b8841441f6715372563abd95a5c23ced7248c3))
-- Phase 3 C.52 — Tool Catalog page by @vellankikoti ([3799e19](https://github.com/vellankikoti/kubilitics/commit/3799e19380bbe41607f0ced3a06dd9a1261134d4))
-- Phase 6 F.4 — signed auto-update via tauri-plugin-updater by @vellankikoti ([7b6d94e](https://github.com/vellankikoti/kubilitics/commit/7b6d94ea7abfbc9dd5b6783a0eda8ab053d26b19))
-- Phase 6 F.9 + F.12 — Homebrew formula + changelog automation by @vellankikoti ([abcd8bd](https://github.com/vellankikoti/kubilitics/commit/abcd8bd4eeb7b5dc7df9df4b219cff5f76b08f31))
-- Paste-any-key always visible, prefix-detected by @vellankikoti ([f4960ea](https://github.com/vellankikoti/kubilitics/commit/f4960ead15b35b2eee8c2595575dfcf9858caf4f))
-
-
-### Changed
-
-- Drive from aiclient (gRPC + HTTP) instead of supervisor by @vellankikoti ([18043ff](https://github.com/vellankikoti/kubilitics/commit/18043ffdf806d76597d6a51c71466059351358cd))
-- Drive WS chat pump + endpoints from aiclient via proxy by @vellankikoti ([e75c0b8](https://github.com/vellankikoti/kubilitics/commit/e75c0b83df33415b05ad9c8e01345713ee0cde8a))
-- Keyring crate for cross-platform keychain (Option A) by @vellankikoti ([39786e1](https://github.com/vellankikoti/kubilitics/commit/39786e1435e47084bd4b276a29027b9ffe70e65d))
-- Scope debounce state to controller instance by @vellankikoti ([511e185](https://github.com/vellankikoti/kubilitics/commit/511e18566dcbd80d100ae96cb14121f8937b3340))
+- UseAIReady reads from useActiveProfile; delete useAIUserConfig + aiConfigStore by @vellankikoti ([2a0f85a](https://github.com/vellankikoti/kubilitics/commit/2a0f85a6261611c7ff14b2d768845a97f168fcbf))
+- Extract k8siface narrow interfaces to reduce coupling by @vellankikoti ([338b05c](https://github.com/vellankikoti/kubilitics/commit/338b05c78a141560cf7a1a0ae23c30397865ab96))
 
 
 ### Documentation
@@ -967,6 +608,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - E2e findings 2026-04-20 against docker-desktop by @vellankikoti ([e7d6bf9](https://github.com/vellankikoti/kubilitics/commit/e7d6bf9cc5564a0340e04b939e63a03e6d425658))
 - Mark P0 #1-#3 fixed, P0 #4 deferred to proto unification by @vellankikoti ([b000713](https://github.com/vellankikoti/kubilitics/commit/b0007134ec6b8ea6e3cb345f661b1abb2dc7d518))
 - Note audit correlation ID + addon-audit DELETE fixes by @vellankikoti ([dfbb4d0](https://github.com/vellankikoti/kubilitics/commit/dfbb4d09d041459576d2e5536bd1fa45cb6cb5e6))
+- Open-core tiers + 1.2.0 roadmap drafts (#91) by @vellankikoti ([4dce8a1](https://github.com/vellankikoti/kubilitics/commit/4dce8a14b5cb8f35585e0da374cfbcd7170ce8c1))
+- UI smoke harness as migration-phase gate by @vellankikoti ([879b6db](https://github.com/vellankikoti/kubilitics/commit/879b6db87a7773ef27d3ab5c53ac0891009f9bb9))
+- Comprehensive research-validated architecture update (v2.0) by @claude ([b328c7e](https://github.com/vellankikoti/kubilitics/commit/b328c7ec2aacd14a6d4c338b3aae89c6e677ae54))
+- Chat-quality bench — 250 prompts, systematic-quality validation by @vellankikoti ([df97a9a](https://github.com/vellankikoti/kubilitics/commit/df97a9a66245c1a49329e341530eb14fa79406ed))
+- Attach bench log artifact by @vellankikoti ([510dd35](https://github.com/vellankikoti/kubilitics/commit/510dd3574069158d6afc0950385660057d170be0))
+- Rate-limit runbook by @vellankikoti ([f972d3c](https://github.com/vellankikoti/kubilitics/commit/f972d3c1b209b41678f8ae3f10d6b95856db0806))
+- 2026-04-22 Together.ai iteration traces + scenarios-100 suite by @vellankikoti ([d7853c6](https://github.com/vellankikoti/kubilitics/commit/d7853c6378e146054b934b21d132f150a1d49b7a))
+- Phase 3 C.51 — plain-English for all 183 tools by @vellankikoti ([556637e](https://github.com/vellankikoti/kubilitics/commit/556637e9f0dfc6e0c0dcf704e5cbbcb24f88e372))
+- Week 1 — complete inspect surface + retire 42 observe_* by @vellankikoti ([de514bf](https://github.com/vellankikoti/kubilitics/commit/de514bfd790714ac4e7b7840132c43a8dedb01c4))
+- Correct retirement count 42 → 25 with exact name lists by @vellankikoti ([965cfa5](https://github.com/vellankikoti/kubilitics/commit/965cfa55dcbba12d19b06ee01e3485246cb4067b))
+- Refresh onboarding docs for auto-discover flow by @vellankikoti ([809a28f](https://github.com/vellankikoti/kubilitics/commit/809a28f1e12379018ad8769f7c727ce3cb97ac38))
+- Add macOS signing + notarization runbook by @vellankikoti ([f77ac3c](https://github.com/vellankikoti/kubilitics/commit/f77ac3c51d6fb5adf90fe932294a7e1a9b01591b))
+- Note macOS signing + notarization in v1.2.0 by @vellankikoti ([15570ce](https://github.com/vellankikoti/kubilitics/commit/15570ce27be8e58309391cb36f41a833fcc4a8be))
+- AiConfigStore — header comment forbidding UI gating by @vellankikoti ([4643581](https://github.com/vellankikoti/kubilitics/commit/4643581e0268fe03dc131854c8aec5ebd2ec8b67))
+- CHANGELOG + AI-CAPABILITIES updated for release by @vellankikoti ([7bdc0a7](https://github.com/vellankikoti/kubilitics/commit/7bdc0a72ab9e30265cc86356ff08fde2481a704a))
 
 
 ### Fixed
@@ -1013,6 +669,136 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Aux workflows skip prerelease tags by @vellankikoti ([a8d962a](https://github.com/vellankikoti/kubilitics/commit/a8d962a95986605f69b1e44568fa7fc1a2086e83))
 - Brain source IS nested — revert earlier wrong fix by @vellankikoti ([ab9024c](https://github.com/vellankikoti/kubilitics/commit/ab9024c677943de734f2d943dc439267c89bd12e))
 - GOWORK=off for brain builds by @vellankikoti ([008c510](https://github.com/vellankikoti/kubilitics/commit/008c5104e544515031fa48e1f81916473f7a235c))
+- Soft-fail cosmetic aux workflows by @vellankikoti ([3aad41f](https://github.com/vellankikoti/kubilitics/commit/3aad41f4072fb03b90f2c8617f7b0f5f55ebf735))
+- Adopt self-pull Pattern E for tap sync (#88) by @vellankikoti ([bf2293f](https://github.com/vellankikoti/kubilitics/commit/bf2293f3b8a26373caaf959e55ce11cecd10b992))
+- Consolidate chart publishing to signed OCI on ghcr.io (#90) by @vellankikoti ([f36e1c0](https://github.com/vellankikoti/kubilitics/commit/f36e1c06ee24e814fa346b58f5a9683c2027f6b1))
+- Surface helm push errors in workflow log (#92) by @vellankikoti ([44373c2](https://github.com/vellankikoti/kubilitics/commit/44373c21f2995e73dcc49a8adeab70119ce3c563))
+- Use kotg-schema chat.proto + AIControl as the contract by @vellankikoti ([43ab63c](https://github.com/vellankikoti/kubilitics/commit/43ab63c0243b7339c2a5e7193644b73dc1f2b4ec))
+- Honor -config flag and fail loud on misconfigured LLM by @vellankikoti ([671d0ab](https://github.com/vellankikoti/kubilitics/commit/671d0ab77ff9d9e752c39731c4fbe53fe5c75c7b))
+- Standardize backend HTTP port to 8190 (was stale 819) by @vellankikoti ([745ebc3](https://github.com/vellankikoti/kubilitics/commit/745ebc35d21c1e887447f5628f4c1ab3037c6aae))
+- Accept JSON array shape from backend /events endpoint by @vellankikoti ([ac3907a](https://github.com/vellankikoti/kubilitics/commit/ac3907ac2d252e854cfcfea955040b5487e1dda5))
+- Inject focus_cluster_id into LLM system prompt + tool args by @vellankikoti ([acc9c2a](https://github.com/vellankikoti/kubilitics/commit/acc9c2abc8c08e98b3176acc58bb7d5afa919096))
+- Honor session focus_cluster_id, drop first-cluster fallback by @vellankikoti ([6e071b0](https://github.com/vellankikoti/kubilitics/commit/6e071b0a7131538d112afdf16d486d91088602a4))
+- Teach LLM that list_resources handles namespaces by @vellankikoti ([53836e3](https://github.com/vellankikoti/kubilitics/commit/53836e3caa8eae1529bd033460cbebd85bf928c5))
+- Summarize large list payloads so gpt-4o-mini can answer by @vellankikoti ([aac35fa](https://github.com/vellankikoti/kubilitics/commit/aac35fabf7322c701cbe0684d9afd58a8f444c23))
+- Belt-and-braces string truncation on tool output by @vellankikoti ([10b91f3](https://github.com/vellankikoti/kubilitics/commit/10b91f3f1ce69093de8b4829222c59704ac2ed73))
+- MaxTurns 10 -> 20 with KOTG_AGENT_MAX_TURNS override by @vellankikoti ([4da1197](https://github.com/vellankikoti/kubilitics/commit/4da11972cf35cc44f41afc7c22edb450d3d2c46e))
+- Retry on 429 with hint-aware backoff by @vellankikoti ([3145f8e](https://github.com/vellankikoti/kubilitics/commit/3145f8e05b53909a2a559b29306f008445ddb123))
+- Small-VM root disk 8GB -> 30GB by @vellankikoti ([43b7332](https://github.com/vellankikoti/kubilitics/commit/43b733201e1633cd4b9fef1693bf4f18362d0625))
+- Stream=false must be explicit; accept object OR string tool args by @vellankikoti ([531e847](https://github.com/vellankikoti/kubilitics/commit/531e847655223901f59057c5e66b50a579a6f15c))
+- Honest headline + INCOMPLETE badges + real latencies by @vellankikoti ([6bd3896](https://github.com/vellankikoti/kubilitics/commit/6bd38963478c94d0d5f50b46e2464dc8709b4325))
+- Use plan-canonical plain-english seed names (20/20 match taxonomy) by @vellankikoti ([755b4e1](https://github.com/vellankikoti/kubilitics/commit/755b4e16280082c8ef7301a309c24bb83a68309b))
+- Recover from json.Marshal panic in compactArgs by @vellankikoti ([7ad5a6f](https://github.com/vellankikoti/kubilitics/commit/7ad5a6f01a7b052345a999d2b18d460f0a1735a7))
+- Retire 3 duplicate/loop-trap tools from MCP taxonomy by @vellankikoti ([e1d0a3e](https://github.com/vellankikoti/kubilitics/commit/e1d0a3e36305574f12520bec5e67820919d6b51e))
+- Retire 4 legacy RBAC event observers superseded by who_can_do by @vellankikoti ([d9484fb](https://github.com/vellankikoti/kubilitics/commit/d9484fb89f183ae1e5d3b3b213def79d207cdadf))
+- Read rollout changeCause camelCase by @vellankikoti ([1abfd70](https://github.com/vellankikoti/kubilitics/commit/1abfd70a6beae5f457d61d2ebf814cca3103dc91))
+- Honor ctx cancellation during retry backoff by @vellankikoti ([331e1c6](https://github.com/vellankikoti/kubilitics/commit/331e1c6516c2cfcde2b7981fcedf713f83c515cd))
+- DeriveSessionID rejects empty cluster_id by @vellankikoti ([46e28ad](https://github.com/vellankikoti/kubilitics/commit/46e28ad22aa6ce57a34dcd2efc52cfa84964c01b))
+- Dispatch triage_cluster / list_problems / search_logs by @vellankikoti ([26fca36](https://github.com/vellankikoti/kubilitics/commit/26fca3621e98c4bd30afd1033f817f8de191089d))
+- Isolated brain ports (:50071/:28081) to preserve desktop backend by @vellankikoti ([db779b1](https://github.com/vellankikoti/kubilitics/commit/db779b10dacef71e20d506be6e0e6a2992de52eb))
+- Passthrough Flusher on response recorder (SSE fix) by @vellankikoti ([e8a234b](https://github.com/vellankikoti/kubilitics/commit/e8a234bda2c1629a975dd8a4bd4aecb7101840c2))
+- PresenceEntryPoint waits for presence snapshot before redirecting by @vellankikoti ([1d15253](https://github.com/vellankikoti/kubilitics/commit/1d15253f994c2360c8bb50d059ece5b94ab70a44))
+- Stop the loading-spinner-forever on stale backend by @vellankikoti ([3bb2a9f](https://github.com/vellankikoti/kubilitics/commit/3bb2a9f1b646d8bd28f191392c881d5083342039))
+- Normalize backend wire-shape server_url \u2192 serverUrl by @vellankikoti ([c948f66](https://github.com/vellankikoti/kubilitics/commit/c948f66f4068879b50d2bdf5613c44f080879c5b))
+- Auto-register kubeconfig clusters on click by @vellankikoti ([9ba1bdb](https://github.com/vellankikoti/kubilitics/commit/9ba1bdb0ab486d9c2788d3b642f510013912e31c))
+- Pass real kubeconfig_path when auto-registering by @vellankikoti ([d010d93](https://github.com/vellankikoti/kubilitics/commit/d010d93f3dad4946a4b2a70b8f8e936badddbc6f))
+- Working end-to-end click-to-register flow by @vellankikoti ([47a4f82](https://github.com/vellankikoti/kubilitics/commit/47a4f82fcb7c8795c68239b3cb876674f2a4cc56))
+- Registered[] populates end-to-end — dedup merge + refresh on mutation by @vellankikoti ([be554ae](https://github.com/vellankikoti/kubilitics/commit/be554ae90d60966950e0586365f828a6e05ce05e))
+- Page-inner truly responsive \u2014 kill the max-width cap by @vellankikoti ([a145dce](https://github.com/vellankikoti/kubilitics/commit/a145dce09e94ef7e2f95ff4a74a42c1c3eece469))
+- Sidebar 0s + AI settings crash (permanent, tests locked) by @vellankikoti ([c5f7911](https://github.com/vellankikoti/kubilitics/commit/c5f79116f052f8ac977b09463ca391fc3450d580))
+- ChatStore UnknownBlock test uses a genuinely unknown frame type by @vellankikoti ([0c0c5ec](https://github.com/vellankikoti/kubilitics/commit/0c0c5ecd6133aea59589af5ad98e4e4669fd1de5))
+- Sweep all '&& backendBaseUrl' gates — '' means same-origin by @vellankikoti ([b2cb12e](https://github.com/vellankikoti/kubilitics/commit/b2cb12ed24840052ca6542bea9f08f90e6f89e2a))
+- .gitignore was hiding brain source — release workflow could never build by @vellankikoti ([aac8065](https://github.com/vellankikoti/kubilitics/commit/aac80652dec74a9a410e4e8f0a808a93fb517f21))
+- Populate go.sum /go.mod hashes for standalone (GOWORK=off) builds by @vellankikoti ([33f2e26](https://github.com/vellankikoti/kubilitics/commit/33f2e26fac1d40e3104ed0950be73a0a39483321))
+- Dynamic backend port + never piggyback — kills the 1000th-time orphan-UI regression by @vellankikoti ([c9320bb](https://github.com/vellankikoti/kubilitics/commit/c9320bbea3242837aef602624b4674595eea282e))
+- Three systemic bugs that made local-dev "AI Unreachable" permanent by @vellankikoti ([4adb49f](https://github.com/vellankikoti/kubilitics/commit/4adb49fe071b30c01871a280585f1b7f5014dbb7))
+- Kill the SECOND keychain probe on AI Settings page load by @vellankikoti ([04f6c21](https://github.com/vellankikoti/kubilitics/commit/04f6c219dccaab76c5d1ecdd556eb23ead148899))
+- Remove keychain migration — no prompts on page open, ever by @vellankikoti ([10e141a](https://github.com/vellankikoti/kubilitics/commit/10e141ad086a33352408c5542ef87931891a1192))
+- Test connection for Ollama hits /api/tags, not /chat/completions by @vellankikoti ([788227d](https://github.com/vellankikoti/kubilitics/commit/788227de61b21a05023df079079cb9b9bafae4d3))
+- Ollama model list is dynamic — fetch from /api/tags, auto-select by @vellankikoti ([d49fa7d](https://github.com/vellankikoti/kubilitics/commit/d49fa7d73e364c5bbe8c90a65cd6e4465b6e437e))
+- Reconcile the "Connected" / "AI Unreachable" paradox by @vellankikoti ([6c9691f](https://github.com/vellankikoti/kubilitics/commit/6c9691fc79eea7cf89ea8678216cafee2849fc93))
+- Never fatal on LLM init failure — hot-wire works even from cold start by @vellankikoti ([af8f2f7](https://github.com/vellankikoti/kubilitics/commit/af8f2f7ac132685a10282130b86374dde636d224))
+- Surface real stream errors instead of masquerading them as 0-token done by @vellankikoti ([6492401](https://github.com/vellankikoti/kubilitics/commit/6492401ff5e68666b0fb36753d39dec8fe59949e))
+- Enable tool router by default for Ollama (small-model prompt overflow fix) by @vellankikoti ([83555c7](https://github.com/vellankikoti/kubilitics/commit/83555c72491d9cf03744d96f714d18b5fc88b30d))
+- Fail-closed notarization — no silent un-notarized ships by @vellankikoti ([1ac6b79](https://github.com/vellankikoti/kubilitics/commit/1ac6b7935de5a7eb97359da84a28d6c60c235cdc))
+- Honest readiness — adapter probe drives ready flag end-to-end by @vellankikoti ([cf3d7a9](https://github.com/vellankikoti/kubilitics/commit/cf3d7a93359f7856a685e28ec633f95ace01325a))
+- Skip beforeBuildCommand in CI — frontend dist is prebuilt by @vellankikoti ([88e3088](https://github.com/vellankikoti/kubilitics/commit/88e3088ebba9809a011a28ce5a46d3f784444933))
+- Portable beforeBuildCommand — extract to bash script by @vellankikoti ([6186cdf](https://github.com/vellankikoti/kubilitics/commit/6186cdfa909cabb8e19135bfde61c383d7346102))
+- Pass submitted key to post-save Test — stop the misleading 'missing key' error by @vellankikoti ([b031668](https://github.com/vellankikoti/kubilitics/commit/b031668811ee72ff9f6a72533a63c8c88d820fde))
+- Hide Quick Connect once a key is configured by @vellankikoti ([2de78d2](https://github.com/vellankikoti/kubilitics/commit/2de78d2aef84a419460272c9bdf9453201967bf6))
+- Trim API key on save and test — defeat clipboard whitespace by @vellankikoti ([7758280](https://github.com/vellankikoti/kubilitics/commit/77582805cbc03589090b213ad05315c8f2ad1e9c))
+- Restore Quick Connect + warn on key/provider prefix mismatch by @vellankikoti ([f2ab279](https://github.com/vellankikoti/kubilitics/commit/f2ab279ff251c2627d5b823a01999a8f33c7f83d))
+- Non-fatal /models probe in Custom client + 15s timeout by @vellankikoti ([74f2e72](https://github.com/vellankikoti/kubilitics/commit/74f2e724133c5ecf9f1d655f40b3b77b7f08f1c8))
+- Fail loud on port 8190 conflict + dev preflight kill by @vellankikoti ([d2f5aea](https://github.com/vellankikoti/kubilitics/commit/d2f5aeadb33d5e21b592c848b6a74ccdedb1d585))
+- Cross-platform port preflight + Windows-aware PID lookup by @vellankikoti ([0ccaa17](https://github.com/vellankikoti/kubilitics/commit/0ccaa17024d083db6c536dc512a4eb0fcde5b707))
+- Option B — drop Vite proxy, route every fetch via apiUrl() by @vellankikoti ([545f361](https://github.com/vellankikoti/kubilitics/commit/545f361100bcbd5d812984169f984528d6865154))
+- UseAICapabilities — lockstep refetch with useAIStatus by @vellankikoti ([e9017cb](https://github.com/vellankikoti/kubilitics/commit/e9017cb60909d69314195deb781b7da596a08db3))
+- UseAIUserConfig — lockstep refetch with useAIStatus by @vellankikoti ([acd7214](https://github.com/vellankikoti/kubilitics/commit/acd7214e9507cf02726f10213c178c66c3a08e57))
+- Migrate ChatStatusPill + ChatPanel to useAIReady; delete decodeNotReady by @vellankikoti ([807b27d](https://github.com/vellankikoti/kubilitics/commit/807b27d2c2db37087922c496ba484362b56a2644))
+- AISettingsPage.handleSave awaits useInvalidateAI by @vellankikoti ([c341957](https://github.com/vellankikoti/kubilitics/commit/c341957a24f73b1c14fa87b3bfd9e18e87c8065b))
+- Test_llm_connection — fall back to provider-specific env vars by @vellankikoti ([8169158](https://github.com/vellankikoti/kubilitics/commit/8169158aa4caa627de544c7c6e988e6274e56818))
+- UseAIReady — accept empty status.state when capabilities is ready by @vellankikoti ([4d8c7dc](https://github.com/vellankikoti/kubilitics/commit/4d8c7dc039fbc0869c1d36f48f053ffdd2e0b1c4))
+- Delete_profile restores in-memory on disk fail; drop unused BrainHotwire variant by @vellankikoti ([4f7d12f](https://github.com/vellankikoti/kubilitics/commit/4f7d12fc48d38e12c9946e5025b687448010971e))
+- Overlay drawer pattern — main content no longer squeezed when chat opens by @vellankikoti ([ab934ea](https://github.com/vellankikoti/kubilitics/commit/ab934eab735beb7adb85c163237cdcfc8c0cc918))
+- Replace global migration toast with inline banner on AI Settings by @vellankikoti ([656fdc4](https://github.com/vellankikoti/kubilitics/commit/656fdc4ebd42e7dbff53ae502239490364e470a8))
+- Test button uses typed key + tighten 'configured' for hosted custom by @vellankikoti ([3351afe](https://github.com/vellankikoti/kubilitics/commit/3351afe684b2510982b4a1875198f3b7df4f1650))
+- Cold-start hot-wire active profile on Tauri startup by @vellankikoti ([b8661bc](https://github.com/vellankikoti/kubilitics/commit/b8661bcc93d75bc37b47b619317da14ba65bc151))
+- Surface active.last_error as brain_error + lock 4 regression guards by @vellankikoti ([cb1ef57](https://github.com/vellankikoti/kubilitics/commit/cb1ef575bd2df86d90026f48d002ee1c8a857f02))
+- Silence ENHANCE_YOUR_CALM — disable idle pings, add server enforcement policy by @vellankikoti ([8ffe270](https://github.com/vellankikoti/kubilitics/commit/8ffe270c1f9efbd6badee633a0c2d2dc592554d5))
+- Add EnforcementPolicy to kubilitics-backend gRPC server by @vellankikoti ([6e7f3b9](https://github.com/vellankikoti/kubilitics/commit/6e7f3b9de514612c49f23c6615a4f6ad6f3acb7f))
+- Drain stdout/stderr receivers to stop binary garbage in logs by @vellankikoti ([3aaf9ea](https://github.com/vellankikoti/kubilitics/commit/3aaf9ea9f9318d2748f209e483b487d2cca76fd8))
+- Dynamic brain port — fall back when 8081 is occupied by @vellankikoti ([3e52bc3](https://github.com/vellankikoti/kubilitics/commit/3e52bc37647b8b8e88d2ea27229e63ac36ee0e38))
+- Add causal_chains migration + wire EnsureTables on startup by @vellankikoti ([2563f29](https://github.com/vellankikoti/kubilitics/commit/2563f29845ae5b79c27bcb93bb353b758a28b37a))
+- Dynamic brain gRPC port — fall back when 50061 is occupied by @vellankikoti ([0f6260c](https://github.com/vellankikoti/kubilitics/commit/0f6260c9ba1c747d01aaf9fedc90ffc64fa8f866))
+- Silence dead_code warning on save_ai_config_inner by @vellankikoti ([6f3292d](https://github.com/vellankikoti/kubilitics/commit/6f3292d08c8dc051da1267238529d80cfd98d5fc))
+- Permanently suppress transient brain-unreachable errors from UI by @vellankikoti ([4be7b13](https://github.com/vellankikoti/kubilitics/commit/4be7b133dc0cbb7620a24242155c42f8997e29f4))
+- Commit headers before Flush to prevent streaming response corruption by @vellankikoti ([e622152](https://github.com/vellankikoti/kubilitics/commit/e622152a7f789edbf155987da654010713dc65d3))
+- Plug WriteHeader forward path + add regression tests by @vellankikoti ([73ac48f](https://github.com/vellankikoti/kubilitics/commit/73ac48f71537c06fad27b3dd10835b96b0c4b8f7))
+- Brain auto-discovers backend port after Tauri health-monitor restart by @vellankikoti ([d26faee](https://github.com/vellankikoti/kubilitics/commit/d26faee50075d949cf8cf88c697db9a85fb1f160))
+- Correct namespace labels, token counts, and text selection by @vellankikoti ([fc26b1b](https://github.com/vellankikoti/kubilitics/commit/fc26b1bce684d4c4526c704245c8481ae3395f61))
+- Deployment status + namespace label root causes by @vellankikoti ([16e5ab4](https://github.com/vellankikoti/kubilitics/commit/16e5ab4eb821135de8be00220ba49efa7d4553f8))
+- Namespace label reads from data + header offset fixes blue line by @vellankikoti ([7c2ed8f](https://github.com/vellankikoti/kubilitics/commit/7c2ed8f24a9356f0ab342bd07e905d4cdb91ae23))
+- Merge duplicate style props — restores drag-resize width by @vellankikoti ([d2d85d7](https://github.com/vellankikoti/kubilitics/commit/d2d85d77cd7e5757132747968676d92ec0a6de89))
+- Eliminate Unknown status for all K8s resource kinds by @vellankikoti ([af0eb1d](https://github.com/vellankikoti/kubilitics/commit/af0eb1da8c00076c9cdd9b86506acb8b0a4f1152))
+- Route 'list services' to list_resources, not observe_services_by_filter by @vellankikoti ([28e6333](https://github.com/vellankikoti/kubilitics/commit/28e63333f12a9ab5fb4d85e1581be8f4faea74c7))
+- Stop LLM completer hallucinating namespace in all-namespace results by @vellankikoti ([8b9ea50](https://github.com/vellankikoti/kubilitics/commit/8b9ea50b81128618afde2276e19227dadde243af))
+- Route describe/inspect queries to inspect_<kind> tools, not list_resources by @vellankikoti ([4d4fc26](https://github.com/vellankikoti/kubilitics/commit/4d4fc261e7a028009f91e33d8c7edf8264117469))
+- Remove action_* tools from LLM registry — use execution tools instead by @vellankikoti ([1a048c2](https://github.com/vellankikoti/kubilitics/commit/1a048c2a02a3a1e63ef4b1d0f84268c623d05254))
+- Observe_services_by_filter adds summary field so LLM distinguishes healthy vs missing by @vellankikoti ([92bb6f7](https://github.com/vellankikoti/kubilitics/commit/92bb6f76a57f33391eac960a5dd61fba72a7ae28))
+- Replace raw-data dumps with compact findings in Tier-1 analysis tools by @vellankikoti ([4668562](https://github.com/vellankikoti/kubilitics/commit/4668562c742b97d6d2e6833c9848d324923a5c4e))
+- Add 'explain' and other query patterns to inspect routing; forbid get_resource for user queries by @vellankikoti ([d911317](https://github.com/vellankikoti/kubilitics/commit/d9113179ab4c224c6de823729e09eb8a53ee26a6))
+- Plan_* tools return compact findings instead of raw K8s JSON dumps by @vellankikoti ([30e4277](https://github.com/vellankikoti/kubilitics/commit/30e42773958e78b309a0afb57fdd8acc98619d35))
+- Narrate_* tools return compact summaries instead of raw K8s JSON dumps by @vellankikoti ([860855b](https://github.com/vellankikoti/kubilitics/commit/860855b22670c0ddda6aef14e360f7774315fe20))
+- Recommend_*/security_*/cost_*/automation_* replace raw K8s dumps with compact findings by @vellankikoti ([0f5e9f6](https://github.com/vellankikoti/kubilitics/commit/0f5e9f63b61a239cb4e2ee4eca49ded8a0166c19))
+- Data_source field + execution tools rewired to REST by @vellankikoti ([a1b5838](https://github.com/vellankikoti/kubilitics/commit/a1b5838661396f344837efff825f41ae50030a9c))
+- 5 production-readiness fixes from systematic audit by @vellankikoti ([0ccd659](https://github.com/vellankikoti/kubilitics/commit/0ccd6595994d73b531d2b2f37d7e8ce563d48703))
+- Cluster picker — back button + auto-open add dialog from nav by @vellankikoti ([74e18e5](https://github.com/vellankikoti/kubilitics/commit/74e18e5e409a3daa4e28017d7e4d218bed980b4a))
+- Remove redundant overlay — picker page IS the add-cluster screen by @vellankikoti ([462daf0](https://github.com/vellankikoti/kubilitics/commit/462daf0996257c8932a8b1f0cd7858d678bb1236))
+- Cluster picker — equal panes, bottom action bar, no top back button by @vellankikoti ([0724ce1](https://github.com/vellankikoti/kubilitics/commit/0724ce11547705744335ed02bdb93e270088cf77))
+- Logo size, prominent tab switcher, rename Paste KubeConfig by @vellankikoti ([40d0157](https://github.com/vellankikoti/kubilitics/commit/40d0157b4fbbab6c8ddae35ea2edf9b4746026fb))
+- Action bar buttons — red Cancel, blue Add Cluster, equal size by @vellankikoti ([42b54e3](https://github.com/vellankikoti/kubilitics/commit/42b54e394809ae27fe77f1546c31321700ff5ac9))
+- Add Cluster always enabled on upload tab — click opens file picker by @vellankikoti ([12c0b1b](https://github.com/vellankikoti/kubilitics/commit/12c0b1b7e89a37053bf68e40328a7bc8bedd1396))
+- Cancel button — outline variant using theme border color by @vellankikoti ([036ffd2](https://github.com/vellankikoti/kubilitics/commit/036ffd20057d2fc71e9f59d893b1d37c63970be5))
+- Consistent multi-container tab switching and new sessions by @vellankikoti ([72eb62b](https://github.com/vellankikoti/kubilitics/commit/72eb62be338755dceb3dfadb2a10da0ebac473fe))
+- Preserve history across container switches; fix AI panel z-index by @vellankikoti ([c786d5c](https://github.com/vellankikoti/kubilitics/commit/c786d5c1557a10a00a1a34e80ae539d279e6935c))
+- Remove duplicate container bar, fix + picker clipping by @vellankikoti ([2eafae5](https://github.com/vellankikoti/kubilitics/commit/2eafae5fbac606bec756aa27d6e618256a8986f4))
+- Garbled text after Terminal↔FileExplorer tab switch by @vellankikoti ([bb7488e](https://github.com/vellankikoti/kubilitics/commit/bb7488e07016302f7cb1ce949e44db3c28e7f676))
+- E2e audit — timer leaks, auto-reconnect, connecting timeout by @vellankikoti ([68e8014](https://github.com/vellankikoti/kubilitics/commit/68e8014347c155cb2dd90b4303e2041ba9c46322))
+- Url joining, missing headers, cleaner error display by @vellankikoti ([a8cde1d](https://github.com/vellankikoti/kubilitics/commit/a8cde1d00310c34caabc08dc7b372340f6f08e9e))
+- Detect and auto-fix OpenRouter misconfigured as Anthropic by @vellankikoti ([95f472a](https://github.com/vellankikoti/kubilitics/commit/95f472a85cbd8200cfbe9a9f9ec8fc8f76604f94))
+- Three bugs causing the blink+reconnect loop by @vellankikoti ([c96de65](https://github.com/vellankikoti/kubilitics/commit/c96de65bb4899c385afd073639a0c07f57331dfa))
+- Refresh directory when switching from Terminal tab by @vellankikoti ([b71b7a4](https://github.com/vellankikoti/kubilitics/commit/b71b7a44503cf8ea50f2027ff7b3652c0a011d8e))
+- Connect only when visible — eliminates double prompt by @vellankikoti ([7cceda8](https://github.com/vellankikoti/kubilitics/commit/7cceda80633d07b28f9d4d3327bff6155f0c5903))
+- Session staleness after brain restart + cleaner error messages by @vellankikoti ([a7bc3c9](https://github.com/vellankikoti/kubilitics/commit/a7bc3c956df604600782557c43bd8f1d40999519))
+- Stop reporting AI Ready when API key is invalid (401/403) by @vellankikoti ([05cb2b9](https://github.com/vellankikoti/kubilitics/commit/05cb2b9575d236ef3d36d8e52b8cffccdb5116bf))
+- Show all pods — slim list items, 16KB cap, total_count from backend by @vellankikoti ([3fdbb06](https://github.com/vellankikoti/kubilitics/commit/3fdbb062ba91dade7ea11ab05d0f94c1e858561d))
+- Install create-dmg before Tauri macOS DMG build by @vellankikoti ([c109ad2](https://github.com/vellankikoti/kubilitics/commit/c109ad2f225a2a970f75833933188247d7983ad5))
+- Update Tauri 2.10.3→2.11.2, wry→0.55.1, tao→0.35.2 for macOS 26 support by @vellankikoti ([f3d5e84](https://github.com/vellankikoti/kubilitics/commit/f3d5e841c1bee254f99d08f0cc784cc52b0a3bfe))
+- Remove LSRequiresCarbon — launchd POSIX 163 spawn failure on macOS 26 by @vellankikoti ([9f61d21](https://github.com/vellankikoti/kubilitics/commit/9f61d21775f8565c576da24cb6a489f28f34ed55))
+- Correct macOS DMG build — pin macos-15, build .app-only, create DMG ourselves by @vellankikoti ([6aefb6d](https://github.com/vellankikoti/kubilitics/commit/6aefb6d1f8b142ece191edbf37f3b7440f341467))
+- Fix YAML parse error — heredoc Python must be indented in run blocks by @vellankikoti ([f696805](https://github.com/vellankikoti/kubilitics/commit/f69680556cd7faffbd35485e438f10e7ef33dfdb))
+- Remove infoPlistData — not in Tauri CLI 2.10.1 schema by @vellankikoti ([f882dcb](https://github.com/vellankikoti/kubilitics/commit/f882dcb74902e301f230519ea54fb4541e0125e3))
+- Sign DMG with codesign before notarize; use --deep re-sign by @vellankikoti ([c2825dc](https://github.com/vellankikoti/kubilitics/commit/c2825dc19c4d7c83a6c7836808eca6375d106471))
 
 
 ### Misc
@@ -1020,6 +806,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Archive supervisor + certs + gate behind //go:build never (build broken; T9-T11 fix) by @vellankikoti ([e4f5bf7](https://github.com/vellankikoti/kubilitics/commit/e4f5bf7313c7b5a472beea4cf689de2a0a32642e))
 - Default to t3.large CPU + qwen2.5:3b for cost (~$0.083/hr) by @vellankikoti ([6c15c97](https://github.com/vellankikoti/kubilitics/commit/6c15c971d0e8177faae21a29c89f96f6706f557b))
 - Bump version to 1.1.0 + finalize updater pubkey by @vellankikoti ([de98cfe](https://github.com/vellankikoti/kubilitics/commit/de98cfe220e59f0f89e699227c48c7191adb6863))
+- Regenerate for v1.1.0 (#89) by @github-actions[bot] ([870393c](https://github.com/vellankikoti/kubilitics/commit/870393c2839c19081c1f4683d4263f17e46a9977))
+- Rename module path to github.com/vellankikoti/kotg.ai/kubilitics-ai by @vellankikoti ([576bd72](https://github.com/vellankikoti/kubilitics/commit/576bd7224320c3eb9c6f7f7c45b9c9884a37ac22))
+- Include earlier systematic-quality plan + count-tools diagnostic by @vellankikoti ([3ae846b](https://github.com/vellankikoti/kubilitics/commit/3ae846bcb5b8ec850cd59a088938e9ce024b4b13))
+- Delete legacy k8s/cluster_discovery.go shim by @vellankikoti ([95ba462](https://github.com/vellankikoti/kubilitics/commit/95ba4626875f53ae0dc2b13573de7df2e9da3556))
+- Call macOS signing-config guard by @vellankikoti ([821acd8](https://github.com/vellankikoti/kubilitics/commit/821acd8e688ddda63accd0647dcb7949637876f2))
+- Systematic cleanup — dead code, redundancy, back-and-forths by @vellankikoti ([5de7ffa](https://github.com/vellankikoti/kubilitics/commit/5de7ffa1e6f594d32e21cacddf106bcb2324ec4e))
+- Delete dead createActionHandler/routeActionTool/CategoryAction code by @vellankikoti ([47148de](https://github.com/vellankikoti/kubilitics/commit/47148de8c2a50d841f8bbeafcae4397b82c37341))
+- Add tool catalog + desktop launch script by @vellankikoti ([afd2cd4](https://github.com/vellankikoti/kubilitics/commit/afd2cd4f496ecc6b6e7d30652c217d465d6e230e))
 
 
 ### Tests
@@ -1029,6 +823,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lock Event serializer contract for kubilitics-ai by @vellankikoti ([83424d8](https://github.com/vellankikoti/kubilitics/commit/83424d8ad1ec6b12c3d8093cbc43d381db751b60))
 - E2E keychain round-trip regression by @vellankikoti ([c31f5ed](https://github.com/vellankikoti/kubilitics/commit/c31f5ed4e1399649d2503d348eb66919ed727952))
 - Align addon audit test with migration 052 by @vellankikoti ([0a9e9a2](https://github.com/vellankikoti/kubilitics/commit/0a9e9a275e40cfe2b0928f549449b6f460e1e464))
+- Pre-migration UI smoke — 8 PASS, 1 PARTIAL, 1 known-FAIL by @vellankikoti ([8f00de8](https://github.com/vellankikoti/kubilitics/commit/8f00de8dcddf92403ef0336d1dd01ce5bcaedb45))
+- Lock guardrails against sensitive K8s data leaks by @vellankikoti ([2d326ec](https://github.com/vellankikoti/kubilitics/commit/2d326ec6d62bf9978e33b00746e60f141374a881))
+- Stabilize pre-1.1.0 flakes on CI by @vellankikoti ([ffb28d1](https://github.com/vellankikoti/kubilitics/commit/ffb28d147b51535b3556231e2ad8fc8430b1370a))
+- Retarget tests to Week-1 composites after observe_* retirement by @vellankikoti ([bf0155d](https://github.com/vellankikoti/kubilitics/commit/bf0155d409b1584e2ea9f07d6619e8b93e6458ad))
+- Assert switch-cluster navigates per FEATURE_PRESENCE_V2 by @vellankikoti ([dec0fcb](https://github.com/vellankikoti/kubilitics/commit/dec0fcb23b2f796ac7c864793096d0f61dff25d9))
+- Expand hallucination probes 10 → 30 with axis tags (#100) by @vellankikoti ([eda54ca](https://github.com/vellankikoti/kubilitics/commit/eda54ca8ee737210bb97280467c579219095eb85))
+- Add behavior coverage for recommend, cost, narrate, plan tools by @vellankikoti ([92fa72a](https://github.com/vellankikoti/kubilitics/commit/92fa72a0184b0521caf0100d3909e52c66a61366))
+- Add health-analysis tool tests for statefulset/job/cronjob/service/ingress/daemonset/replicaset by @vellankikoti ([a35438b](https://github.com/vellankikoti/kubilitics/commit/a35438b50e592f0ff2cb1338b68931b77fb5c3df))
+- Fix stale blast-radius test — scope inference changed behavior by @vellankikoti ([e4fceb9](https://github.com/vellankikoti/kubilitics/commit/e4fceb9b86743cd50601d96f3444cb99cce1e528))
 
 ## [1.0.0] - 2026-04-18
 
