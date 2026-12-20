@@ -5,6 +5,19 @@ All notable changes to Kubilitics will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-19
+
+
+### Fixed
+
+- Metrics hint, pod counts, node memory formatting by @vellankikoti ([ca4a27c](https://github.com/vellankikoti/kubilitics/commit/ca4a27c236619fa55a6b840f5a37d79f17547c17))
+
+
+### Misc
+
+- Regenerate for v1.3.0 by @vellankikoti ([0c23dbf](https://github.com/vellankikoti/kubilitics/commit/0c23dbf778adec75e7898710876d9bc258daa1a8))
+- Bump version to 1.3.1, add release report, make smoke check wait for the server by @vellankikoti ([3cb3cd2](https://github.com/vellankikoti/kubilitics/commit/3cb3cd2ec8001b0ba6e842d813d333f3dd4ccf8f))
+
 ## [1.3.0] - 2026-12-11
 
 
